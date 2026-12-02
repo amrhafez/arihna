@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds android-test.html and ar/android-test.html (testers page v2) from the published v1 pages.
+"""Builds android-test.html and ar/android-test.html (testers page v2) from the v1 pages at commit a3121e8.
 Keeps each page's head, fonts, sprite, step illustrations, nav and footer; replaces the styles and the body."""
 import re, subprocess, sys
 import os
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def orig(path):
-    return subprocess.run(['git', '-C', REPO, 'show', 'main:' + path], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(['git', '-C', REPO, 'show', 'a3121e8:' + path], capture_output=True, text=True, check=True).stdout
 
 C = {
  'en': dict(
