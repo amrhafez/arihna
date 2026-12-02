@@ -14,6 +14,8 @@ C = {
   sub='Version 1.3, for friends and family. Join in three steps with your Google account, and help shape the release.',
   cta1='Join in three steps', cta2='Watch the tour', cta2s='47 s',
   skynote='This sky follows the clock on your phone.',
+  trust=[('shield-check','Nothing collected'),('calendar-check','Keep it 14 days')],
+  groups=[('rosette-discount-check','Official timetables',[0,1,2]),('file-text','Published timetables',[3,4,5,6]),('building-mosque','The method local mosques use',[7,8,9])],
   steps_h='Join in three steps', steps_p='Use the same Google account each time.',
   steps=[('Join the testers group','Sign in to Google Groups with the Google account you use on your phone.','Join the group'),
          ('Become a tester','Accept the invitation on Google Play, with the same Google account.','Accept on Google Play'),
@@ -43,6 +45,8 @@ C = {
   sub='الإصدار 1.3، للأهل والأصدقاء. انضم في ثلاث خطوات بحساب <bdi>Google</bdi>، وساعدنا في تجهيز الإصدار.',
   cta1='انضم في ثلاث خطوات', cta2='شاهد فيديو قصيرًا', cta2s='47 ثانية',
   skynote='تتبدّل هذه السماء مع الساعة في هاتفك.',
+  trust=[('shield-check','لا نجمع شيئًا'),('calendar-check','أبقِه 14 يومًا')],
+  groups=[('rosette-discount-check','الجداول الرسمية',[0,1,2]),('file-text','الجداول المنشورة',[3,4,5,6]),('building-mosque','الطريقة التي تتبعها المساجد',[7,8,9])],
   steps_h='انضم في ثلاث خطوات', steps_p='استخدم حساب <bdi>Google</bdi> نفسه في كل مرة.',
   steps=[('انضم إلى مجموعة المختبرين','سجّل الدخول إلى مجموعات <bdi>Google</bdi> بحساب <bdi>Google</bdi> الذي تستخدمه على هاتفك.','انضم إلى المجموعة'),
          ('كن مختبِرًا','اقبل الدعوة على <bdi>Google Play</bdi>، بحساب <bdi>Google</bdi> نفسه.','اقبل الدعوة على <bdi>Google Play</bdi>'),
@@ -80,6 +84,21 @@ SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg>'
 BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>'
 
+import os as _os
+_IC = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'icons')
+def ti(name, cls='ti'):
+    """Tabler icon (MIT, icons/LICENSE-tabler.txt), inlined, stroke 1.6, decorative."""
+    s = open(_os.path.join(_IC, name + '.svg')).read()
+    s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    s = re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'<svg[^>]*>', f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">', s, count=1)
+    if name in FLIP:
+        s = s.replace(f'<svg class="{cls}"', f'<svg class="{cls} flip"', 1)
+    return s.replace('<path stroke="none" d="M0 0h24v24H0z" fill="none"/>', '').replace(' />', '/>').replace('> <', '><')
+CHAP_IC = ['users', 'user-check', 'download', 'map-pin', 'bell', 'layout-grid', 'calendar-check', 'message-circle']
+DAY_IC = ['adjustments', 'building-mosque', 'calendar-stats', 'bell-ringing']
+SAFE_IC = ['login', 'eye-off', 'logout', 'database-off']
+FLIP = {'login', 'logout', 'message-circle'}
 CSS = open(__file__.replace('build.py', 'page.css')).read()
 JS = open(__file__.replace('build.py', 'page.js')).read()
 
@@ -110,13 +129,14 @@ def build(lang):
         note = f'<p class="wn">{t["wait_note"]}</p>' if i == 2 else ''
         steps += (f'<li class="st rv" style="--d:{i*90}ms"><div class="vis">{v}</div><div class="cap"><span class="num">{i+1}</span><div><h3>{h}</h3><p>{p}</p>{note}</div></div>'
                   f'<div class="go"><a class="btn" data-link="{key}" href="{LINKS[key]}" rel="noopener">{b}{ARROW}</a></div></li>')
-    chap = ''.join(f'<li><button type="button" data-t="{s}"><span class="tc">0:{int(s):02d}</span><span>{n}</span></button></li>' for s, n in t['chapters'])
+    chap = ''.join(f'<li><button type="button" data-t="{s}"><span class="ci">{ti(CHAP_IC[k])}</span><span class="cn">{n}</span><span class="tc">0:{int(s):02d}</span></button></li>' for k, (s, n) in enumerate(t['chapters']))
     days = ''
     for i, (d, h, p) in enumerate(t['days']):
-        days += f'<li class="dy rv" style="--d:{i*90}ms"><span class="dl">{d}</span><h3>{h}</h3><p>{p}</p></li>'
+        days += f'<li class="dy rv" style="--d:{i*90}ms"><span class="di">{ti(DAY_IC[i])}</span><span class="dl">{d}</span><h3>{h}</h3><p>{p}</p></li>'
     dots = ''.join(f'<i style="--i:{i}"></i>' for i in range(14))
-    safe = ''.join(f'<li>{CHECK}<span>{s}</span></li>' for s in t['safe'])
-    ctry = ''.join(f'<li>{c}</li>' for c in t['countries'])
+    safe = ''.join(f'<li><span class="si">{ti(SAFE_IC[k])}</span><span>{s}</span></li>' for k, s in enumerate(t['safe']))
+    ctry = ''.join(f'<div class="cg"><div class="cgh"><span class="gi">{ti(ic)}</span><b>{lab}</b></div><ul class="ctry">' + ''.join(f'<li>{t["countries"][k]}</li>' for k in idx) + '</ul></div>' for ic, lab, idx in t['groups'])
+    trust = ''.join(f'<li>{ti(ic)}<span>{lab}</span></li>' for ic, lab in t['trust'])
 
     body = f'''<body>
 {sprite}
@@ -125,6 +145,7 @@ def build(lang):
 <div class="wrap">{nav}
 <div class="hgrid"><div class="htxt"><h1 class="rv in">{t["title_h1"]}</h1><p class="sub rv in" style="--d:120ms">{t["sub"]}</p>
 <div class="ctas rv in" style="--d:220ms"><a class="btn" href="#steps">{t["cta1"]}{DOWN}</a><a class="btn ghost" href="#tour"><span class="pi">{PLAYI}</span>{t["cta2"]}<span class="dur">{t["cta2s"]}</span></a></div>
+<ul class="trust rv in" style="--d:300ms">{trust}</ul>
 </div>
 <div class="hv rv in" style="--d:160ms" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span>{hero_ph}</div></div></div><div class="hfoot"><div class="wrap"><p class="skynote">{t["skynote"]}</p></div></div></header>
 <main>
@@ -137,9 +158,9 @@ def build(lang):
 <section class="days wrap"><div class="shd rv"><h2>{t["days_h"]}</h2><p>{t["days_p"]}</p></div>
 <div class="track rv" aria-hidden="true"><div class="dots" id="dots">{dots}</div></div>
 <ol class="dgrid">{days}</ol></section>
-<section class="know wrap"><div class="kc safe rv"><span class="ico">{SHIELD}</span><h2>{t["safe_h"]}</h2><ul class="ck">{safe}</ul></div>
-<div class="kc where rv" style="--d:90ms"><span class="ico sky">{GLOBE}</span><h2>{t["where_h"]}</h2><p class="kp">{t["where_p"]}</p><ul class="ctry">{ctry}</ul>
-<div class="fb"><span class="ico sky sm">{BUBBLE}</span><p><b>{t["fb_h"]}</b>{t["fb"]}</p></div></div></section>
+<section class="know wrap"><div class="kc safe rv"><span class="ico nt">{ti("shield-check")}</span><h2>{t["safe_h"]}</h2><ul class="ck">{safe}</ul></div>
+<div class="kc where rv" style="--d:90ms"><span class="ico nt">{ti("world")}</span><h2>{t["where_h"]}</h2><p class="kp">{t["where_p"]}</p><div class="cgs">{ctry}</div>
+<div class="fb"><span class="ico nt sm">{ti("message-circle")}</span><p><b>{t["fb_h"]}</b>{t["fb"]}</p></div></div></section>
 <section class="end"><div class="esky" aria-hidden="true"></div><div class="wrap ein rv"><svg class="elg" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mk"/></svg><h2>{t["end_h"]}</h2><p>{t["end_p"]}</p>
 <a class="btn" data-link="GROUP_URL" href="{LINKS["GROUP_URL"]}" rel="noopener">{t["end_btn"]}{ARROW}</a><p class="thanks">{t["thanks"]}</p></div></section>
 </main>
