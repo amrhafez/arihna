@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
   Arihna, Android closed test page (EN). Unlisted: noindex, not linked from other pages, not in sitemap.xml.
-  Static page: no forms, no analytics, no cookies, no third-party scripts or embeds.
+  Static page: no forms, no analytics, no cookies, no third-party scripts or embeds. One small inline script (sky, reveals, tour chapters).
 
-  Links (filled 2 Dec 2026). Each appears once more below, in its step button
+  Layout v2 (2 Dec 2026): live sky hero, steps, tour with chapters, 14 days, good to know, final call.
+  Built by build.py from the v1 page. Links (filled 2 Dec 2026). Each appears once more below, in its step button
   (marked data-link="..."). Replace the same three values in android-test.html and ar/android-test.html.
     GROUP_URL = "https://groups.google.com/g/arihna-testers"
     OPTIN_URL = "https://play.google.com/apps/testing/com.amrhafez.arihna"
@@ -17,7 +18,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Try Arihna 1.3 on Android before it reaches Google Play for everyone.">
-<meta name="theme-color" content="#081428">
+<meta name="theme-color" content="#0A1117">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arihna · أرحنا">
 <meta property="og:title" content="Try Arihna on Android early">
@@ -29,181 +30,283 @@
 <link rel="preload" href="fonts/Outfit-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NotoSansArabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/Outfit-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/NotoSansArabic-300.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Outfit-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/NotoSansArabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/NotoSansArabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Outfit-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/NotoSansArabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#7BE3BE;--sun:#F6C35B;--sky:#9CC4EE;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
+:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#93A2A5;--line:rgba(255,255,255,.09);--accent:#7BE3BE;--sun:#F6C35B;--sky:#9CC4EE;--ease:cubic-bezier(.23,1,.32,1);
+ --s0:#081428;--s1:#0F2A4F;--s2:#24578A;--s3:#B9AE9C;--s4:#E7B583;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--ink);color:var(--fg)}
 ::selection{background:rgba(246,195,91,.35);color:#fff}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
-.site{container-type:inline-size;font-family:'Outfit','Noto Sans Arabic',system-ui,sans-serif;background:var(--ink);color:var(--fg);-webkit-font-smoothing:antialiased;overflow:hidden}
+.site{font-family:'Outfit','Noto Sans Arabic',system-ui,sans-serif;background:var(--ink);color:var(--fg);-webkit-font-smoothing:antialiased;overflow:hidden}
 .site[dir=rtl]{font-family:'Noto Sans Arabic','Outfit',system-ui,sans-serif}
 .site a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-h1,h2,h3,p{margin:0}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3,p,ol,ul{margin:0}
+bdi{unicode-bidi:isolate}
+.nw{white-space:nowrap}
+/* nav */
 .nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:84px}
 .brand{display:flex;align-items:center;gap:12px;min-height:44px}
 .brand .lg{width:38px;height:38px;border-radius:9px;overflow:hidden}
 .brand b{font-weight:500;font-size:19px;letter-spacing:.005em}
-.brand span{font-family:'Noto Sans Arabic',sans-serif;font-size:15px;color:rgba(255,255,255,.62)}
+.brand span{font-family:'Noto Sans Arabic',sans-serif;font-size:15px;color:rgba(255,255,255,.66)}
 .site[dir=rtl] .brand span{font-family:'Outfit',sans-serif}
-.lang{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:14.5px;color:#fff;background:rgba(10,17,23,.18)}
+.lang{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);font-size:14.5px;color:#fff;background:rgba(10,17,23,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .site[dir=ltr] .lang{font-family:'Noto Sans Arabic',sans-serif}.site[dir=rtl] .lang{font-family:'Outfit',sans-serif}
-.lang:focus-visible,.btn:focus-visible,.fl a:focus-visible,.brand:focus-visible,.in a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-.lang:focus-visible,.btn:focus-visible{border-radius:999px}
-/* header: night sky to dawn, as on the privacy and support pages */
-.dhead{position:relative;overflow:hidden;background:linear-gradient(180deg,#081428 0%,#0F2A4F 30%,#24578A 58%,#5D8DB8 74%,#B9AE9C 88%,#E7B583 97.4%,#16262D 97.5%,#0A1117 100%)}
-.dhead:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 55% at 76% 96%,rgba(246,195,91,.4),rgba(246,195,91,0) 70%);pointer-events:none}
-.dhead .stars{position:absolute;inset:0 0 45% 0;background-image:radial-gradient(1px 1px at 14% 30%,#fff8,transparent),radial-gradient(1px 1px at 33% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 58% 26%,#fff7,transparent),radial-gradient(1px 1px at 76% 14%,#fff5,transparent),radial-gradient(1.5px 1.5px at 90% 34%,#fff7,transparent);pointer-events:none}
-.dtop{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding:28px 0 128px}
-.dtop h1{font-weight:300;font-size:64px;line-height:1.04;letter-spacing:-.035em;max-width:11ch;text-wrap:balance}
-.site[dir=rtl] .dtop h1{font-weight:500;font-size:54px;line-height:1.3;letter-spacing:0;max-width:12ch}
-.dtop .sub{margin-top:18px;font-size:19px;line-height:1.55;font-weight:300;color:#E4ECEE;max-width:26em;text-wrap:pretty}
-.site[dir=rtl] .dtop .sub{font-weight:400;font-size:18px;line-height:1.85}
-/* hero phone inside the medal rings */
-.hv{position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center;margin-inline-end:30px}
-.hv:before,.hv:after{content:"";position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.hv:before{inset:0}.hv:after{inset:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
-.hv .hph{position:relative;z-index:1;width:150px;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 50px rgba(123,227,190,.18))}
-.hv .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#E4ECEE;box-shadow:0 0 12px rgba(228,236,238,.8)}
-.hv .d1{top:18px;left:50%;margin-left:-4px}.hv .d2{bottom:64px;right:20px;width:6px;height:6px;background:#fff;box-shadow:0 0 10px #fff}
-/* steps */
-.steps3{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:-78px;list-style:none;padding:0}
-.st{display:flex;flex-direction:column;border-radius:28px;background:linear-gradient(180deg,#121E27,#0D161D);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden}
-.st .vis{height:250px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.st .vis svg{display:block;width:220px;height:250px}
-.st .vis text{font-family:inherit}
-.st .vis{background:radial-gradient(70% 60% at 50% 100%,rgba(123,227,190,.16),transparent 70%)}
-.st .cap{display:flex;gap:14px;padding:24px 26px 0;border-top:1px solid var(--line)}
-.st .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(123,227,190,.14);color:var(--accent);font-weight:600;font-family:'Outfit',sans-serif;font-variant-numeric:tabular-nums}
-.st h3{font-size:20px;font-weight:500;line-height:1.3}
-.st p{margin-top:6px;color:var(--fg2);font-size:15.5px;line-height:1.5;text-wrap:pretty}
-.site[dir=rtl] .st p{line-height:1.8}
-.site[dir=rtl] .st h3,.site[dir=rtl] .tile b{line-height:1.55}
-.st .go{margin-top:auto;padding:22px 26px 26px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 24px;border-radius:999px;background:var(--accent);color:#06221A!important;font-weight:500;font-size:16.5px;line-height:1.25;text-align:center;box-shadow:0 14px 30px -12px rgba(123,227,190,.6);transition:transform .16s ease-out,background-color .2s ease}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:999px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 26px;border-radius:999px;background:var(--accent);color:#06221A!important;font-weight:500;font-size:17px;line-height:1.25;text-align:center;box-shadow:0 14px 30px -12px rgba(123,227,190,.6);transition:transform .16s ease-out,background-color .2s ease,box-shadow .2s ease}
+.site[dir=rtl] .btn{font-size:16.5px;font-weight:600}
 .btn:active{transform:scale(.97)}
-.btn svg{width:20px;height:20px;flex:none}
-.site[dir=rtl] .btn .ar{transform:scaleX(-1)}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:#94EBCB}.fl a:hover{color:#fff}}
-/* privacy panel */
-.safe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;margin-top:96px;padding:44px 48px;border-radius:28px;background:radial-gradient(80% 140% at 0% 0%,rgba(123,227,190,.16),rgba(123,227,190,0) 60%),#0D1B21;box-shadow:inset 0 0 0 1px rgba(123,227,190,.28)}
-.site[dir=rtl] .safe{background:radial-gradient(80% 140% at 100% 0%,rgba(123,227,190,.16),rgba(123,227,190,0) 60%),#0D1B21}
-.ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--accent);background:rgba(123,227,190,.1);box-shadow:inset 0 0 0 1px rgba(123,227,190,.22)}
-.ico svg{width:24px;height:24px}
-.ico.big{width:72px;height:72px;border-radius:20px}.ico.big svg{width:36px;height:36px}
-.ico.sky{color:var(--sky);background:rgba(124,170,224,.12);box-shadow:inset 0 0 0 1px rgba(124,170,224,.26)}
-.safe h2{margin-top:22px;font-weight:400;font-size:36px;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-.site[dir=rtl] .safe h2{font-weight:500;font-size:31px;line-height:1.45;letter-spacing:0}
-.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.ck li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.5;color:var(--fg2)}
-.site[dir=rtl] .ck li{line-height:1.8}
+.btn .arw{width:20px;height:20px;flex:none}
+.site[dir=rtl] .btn .arw{transform:scaleX(-1)}
+.site[dir=rtl] a[href="#steps"] .arw{transform:none}
+.btn.ghost{background:rgba(10,17,23,.28);color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn .pi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);margin-inline-start:-12px}
+.btn .pi svg{width:14px;height:14px}
+.btn .dur{font-size:14px;color:rgba(255,255,255,.7);font-weight:400;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#94EBCB;box-shadow:0 18px 36px -12px rgba(123,227,190,.7)}.btn.ghost:hover{background:rgba(255,255,255,.12)}.fl a:hover{color:#fff}.chap button:hover{background:rgba(255,255,255,.05);color:#fff}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+/* hero */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--s0) 0%,var(--s1) 34%,var(--s2) 62%,var(--s3) 82%,var(--s4) 92%,#16262D 100%);transition:background 1.2s ease}
+.sky:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 22% 40%,rgba(5,10,18,.38),rgba(5,10,18,0) 70%);pointer-events:none}
+.site[dir=rtl] .sky:after{background:radial-gradient(60% 70% at 78% 40%,rgba(5,10,18,.38),rgba(5,10,18,0) 70%)}
+.stars{position:absolute;inset:0 0 40% 0;opacity:var(--st,.6);transition:opacity 1.2s ease;background-image:radial-gradient(1.2px 1.2px at 8% 18%,#fffd,transparent),radial-gradient(1px 1px at 17% 42%,#fffb,transparent),radial-gradient(1.6px 1.6px at 29% 12%,#fffb,transparent),radial-gradient(1px 1px at 38% 30%,#fffa,transparent),radial-gradient(1.4px 1.4px at 47% 8%,#fffd,transparent),radial-gradient(1px 1px at 55% 36%,#fffa,transparent),radial-gradient(1.8px 1.8px at 63% 20%,#fffb,transparent),radial-gradient(1px 1px at 71% 44%,#fffa,transparent),radial-gradient(1.3px 1.3px at 80% 14%,#fffd,transparent),radial-gradient(1px 1px at 88% 32%,#fffb,transparent),radial-gradient(1.5px 1.5px at 94% 10%,#fffa,transparent),radial-gradient(1px 1px at 24% 58%,#fff9,transparent),radial-gradient(1px 1px at 76% 60%,#fff9,transparent)}
+.sun{position:absolute;left:var(--sx,76%);top:var(--sy,78%);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;opacity:var(--so,1);background:radial-gradient(circle,#FCE7B0 0%,#F6C35B 48%,#E9AE45 100%);box-shadow:0 0 0 14px rgba(246,195,91,.14);transition:left 1.2s ease,top 1.2s ease,opacity 1.2s ease}
+.sun:before{content:"";position:absolute;inset:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(246,195,91,.42),rgba(246,195,91,.12) 45%,rgba(246,195,91,0));pointer-events:none}
+.land{position:absolute;left:0;right:0;bottom:52px;height:150px}
+.moon{position:absolute;left:var(--mx,70%);top:var(--my,80%);width:40px;height:40px;margin:-20px 0 0 -20px;opacity:var(--mo,0);filter:drop-shadow(0 0 18px rgba(241,245,244,.35));transition:opacity 1.2s ease}
+.land svg{display:block;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;flex:1;display:flex;flex-direction:column}
+.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:40px;padding:20px 0 220px}
+.hero h1{font-weight:300;font-size:clamp(44px,6.2vw,80px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.site[dir=rtl] .hero h1{font-weight:500;font-size:clamp(40px,5.2vw,66px);line-height:1.3;letter-spacing:0}
+.hero .sub{margin-top:22px;font-size:20px;line-height:1.55;font-weight:300;color:#E8EEF0;max-width:31em;text-wrap:pretty}
+.site[dir=rtl] .hero .sub{font-weight:400;font-size:19px;line-height:1.85}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hfoot{position:absolute;left:0;right:0;bottom:0;z-index:2;height:52px;display:flex;align-items:center;background:var(--ink)}
+.skynote{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg2)}
+.skynote:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.hv{position:relative;justify-self:center;width:340px;height:340px;display:grid;place-items:center}
+.hv .ring{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hv .r1{inset:0}.hv .r2{inset:46px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.hph{position:relative;width:176px;height:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(123,227,190,.18))}
+/* section heads */
+.shd{text-align:center;max-width:640px;margin:0 auto}
+.shd h2,.ttxt h2,.end h2{font-weight:300;font-size:clamp(34px,4vw,50px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.site[dir=rtl] .shd h2,.site[dir=rtl] .ttxt h2,.site[dir=rtl] .end h2{font-weight:500;font-size:clamp(30px,3.4vw,42px);line-height:1.4;letter-spacing:0}
+.shd p,.ttxt>p,.end p{margin-top:14px;font-size:18px;line-height:1.6;color:var(--fg2);font-weight:300;text-wrap:pretty}
+.site[dir=rtl] .shd p,.site[dir=rtl] .ttxt>p,.site[dir=rtl] .end p{font-weight:400;font-size:17px;line-height:1.85}
+/* steps */
+.steps{padding-top:110px}
+.steps3{position:relative;list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rail{position:absolute;top:-24px;left:16.66%;right:16.66%;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.rail .fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(123,227,190,.2),var(--accent));transform-origin:left;transform:scaleX(var(--p,0));transition:transform .2s linear}
+.site[dir=rtl] .rail .fill{transform-origin:right;background:linear-gradient(270deg,rgba(123,227,190,.2),var(--accent))}
+.st{position:relative;display:flex;flex-direction:column;border-radius:28px;background:linear-gradient(180deg,#121E27,#0D161D);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden;transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms),box-shadow .3s ease}
+.st:before{content:"";position:absolute;left:50%;top:-30px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px rgba(123,227,190,.5)}
+.st .vis{height:250px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 100%,rgba(123,227,190,.16),transparent 70%)}
+.st .vis svg{display:block;width:220px;height:250px;transition:transform .6s var(--ease)}
+.st .vis text{font-family:inherit}
+@media (hover:hover) and (pointer:fine){.st:hover{box-shadow:inset 0 0 0 1px rgba(123,227,190,.28),0 40px 70px -30px rgba(0,0,0,.9)}.st:hover .vis svg{transform:translateY(-8px)}}
+.st .cap{display:flex;gap:14px;padding:24px 26px 0;border-top:1px solid var(--line)}
+.st .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(123,227,190,.14);color:var(--accent);font-weight:600;font-family:'Outfit',sans-serif}
+.st h3{font-size:20px;font-weight:500;line-height:1.3}
+.st p{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--fg2)}
+.site[dir=rtl] .st p{line-height:1.85}
+.st .go{margin-top:auto;padding:24px 26px 26px}
+.st .go .btn{width:100%}
+/* tour */
+.tour{position:relative;margin-top:130px;padding:100px 0;background:radial-gradient(60% 80% at 75% 50%,rgba(36,87,138,.32),transparent 70%),linear-gradient(180deg,rgba(15,42,79,0),rgba(15,42,79,.32) 50%,rgba(15,42,79,0))}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+.ttxt{grid-column:1;grid-row:1;align-self:end}
+.stage{grid-column:2;grid-row:1/span 2;align-self:center}
+.chap{grid-column:1;grid-row:2;list-style:none;padding:0;margin-top:30px;display:grid;gap:4px;max-width:460px}
+.chap button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:48px;display:flex;align-items:center;gap:16px;padding:8px 14px;border-radius:14px;font-size:16.5px;color:var(--fg2);transition:background-color .2s ease,color .2s ease}
+.site[dir=rtl] .chap button{font-size:16px}
+.chap .tc{flex:none;width:44px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr}
+.chap button.on{background:rgba(123,227,190,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(123,227,190,.3)}
+.chap button.on .tc{color:var(--accent)}
+.chap button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
+.stage{position:relative}
+.stage:before{content:"";position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(123,227,190,.12),transparent);pointer-events:none}
+.vid{position:relative;width:min(400px,80vw);aspect-ratio:1080/1350;border-radius:30px;overflow:hidden;background:#0A1117;box-shadow:inset 0 0 0 1px var(--line),0 50px 90px -30px rgba(0,0,0,.85)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.bigplay{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding-bottom:30px;background:linear-gradient(180deg,rgba(10,17,23,0) 55%,rgba(10,17,23,.65));transition:opacity .35s var(--ease)}
+.bigplay .pc{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#06221A;box-shadow:0 0 0 10px rgba(123,227,190,.16),0 20px 40px -10px rgba(123,227,190,.6);transition:transform .2s var(--ease)}
+.bigplay .pc svg{width:32px;height:32px;margin-inline-start:4px}
+.bigplay .pl{font-size:16px;font-weight:500;color:#fff}
+.bigplay:active .pc{transform:scale(.95)}
+.bigplay:focus-visible .pc{outline:2px solid #fff;outline-offset:6px}
+.vid.playing .bigplay{opacity:0;pointer-events:none}
+/* days */
+.days{padding-top:120px}
+.track{max-width:760px;margin:46px auto 0}
+.dots{display:grid;grid-template-columns:repeat(14,1fr);gap:8px}
+.dots i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.1);transition:background-color .4s ease calc(var(--i)*60ms),box-shadow .4s ease calc(var(--i)*60ms)}
+.track.in .dots i{background:var(--accent);box-shadow:0 0 12px rgba(123,227,190,.45)}
+.dgrid{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.dy{border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.dl{display:block;font-size:14px;color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+.st .wn{margin-top:12px;font-size:14px;line-height:1.55;color:var(--muted)}
+.site[dir=rtl] .st .wn{line-height:1.8}
+.dy h3{margin-top:8px;font-size:22px;font-weight:500;line-height:1.3}
+.dy p{margin-top:8px;font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.site[dir=rtl] .dy p{line-height:1.85}
+/* good to know */
+.know{padding-top:120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.kc{border-radius:28px;padding:40px;background:#0D1A20;box-shadow:inset 0 0 0 1px var(--line)}
+.kc.safe{background:radial-gradient(90% 120% at 0% 0%,rgba(123,227,190,.14),rgba(123,227,190,0) 60%),#0D1B21}
+.site[dir=rtl] .kc.safe{background:radial-gradient(90% 120% at 100% 0%,rgba(123,227,190,.14),rgba(123,227,190,0) 60%),#0D1B21}
+.kc.where{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),#0D1A20}
+.kc h2{margin-top:22px;font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.site[dir=rtl] .kc h2{font-weight:500;font-size:27px;line-height:1.45;letter-spacing:0}
+.kp{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--accent);background:rgba(123,227,190,.1);box-shadow:inset 0 0 0 1px rgba(123,227,190,.22)}
+.ico svg{width:28px;height:28px}
+.ico.sky{color:#F1F5F4;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ico.sm{width:44px;height:44px;border-radius:13px}.ico.sm svg{width:22px;height:22px}
+.ck{list-style:none;padding:0;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.ck li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.55;color:var(--fg2)}
+.site[dir=rtl] .ck li{line-height:1.85}
 .ck li>svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
 .site[dir=rtl] .ck li>svg{margin-top:6px}
-.in a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(123,227,190,.6);text-underline-offset:4px;text-decoration-thickness:1px}
-.tour{margin-top:96px;text-align:center}
-.tour h2{font-weight:400;font-size:40px;line-height:1.1;letter-spacing:-.025em}
-.site[dir=rtl] .tour h2{font-weight:500;font-size:34px;line-height:1.4;letter-spacing:0}
-.tour .lead{margin-top:10px;color:var(--muted);font-size:17px}
-.tour .vid{width:min(100%,400px);aspect-ratio:1080/1350;margin:32px auto 0;border-radius:28px;overflow:hidden;background:#0A1117;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8)}
-.tour video{display:block;width:100%;height:100%;object-fit:cover}
-.tour video:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-/* who */
-.who{margin-top:96px;text-align:center}
-.who h2{font-weight:400;font-size:40px;line-height:1.1;letter-spacing:-.025em}
-.site[dir=rtl] .who h2{font-weight:500;font-size:34px;line-height:1.4;letter-spacing:0}
-.who .lead{margin-top:10px;color:var(--muted);font-size:17px}
-.ctry{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:26px auto 0;padding:0;list-style:none}
-.ctry li{font-size:14.5px;padding:8px 14px;border-radius:999px;background:#0F1920;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#EAF0EF}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:40px auto 0;text-align:start}
-.tile{display:flex;align-items:center;gap:22px;padding:26px 28px;border-radius:24px;background:linear-gradient(180deg,#0F1A21,#0C151B);box-shadow:inset 0 0 0 1px var(--line)}
-.tile p{font-size:16px;line-height:1.5;color:var(--fg2);text-wrap:pretty}
-.site[dir=rtl] .tile p{line-height:1.8}
-.tile b{display:block;font-size:17px;font-weight:500;color:var(--fg);margin-bottom:2px}
-.days{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:88px;height:88px;border-radius:24px;background:rgba(246,195,91,.1);box-shadow:inset 0 0 0 1px rgba(246,195,91,.26);color:var(--sun)}
-.days strong{font-family:'Outfit',sans-serif;font-weight:300;font-size:40px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.days small{margin-top:4px;font-size:12.5px;color:#F2E3BF}
+.ck a,.fb a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.ctry li{font-size:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#EAF0EF}
+.fb{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.fb p{font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.site[dir=rtl] .fb p{line-height:1.85}
+.fb b{display:block;color:#fff;font-weight:500;font-size:16.5px;margin-bottom:2px}
 .mail{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-/* thanks + footer */
-.thanks{display:flex;flex-direction:column;align-items:center;padding:104px 0 72px;text-align:center}
-.thanks p{font-size:22px;font-weight:300;color:var(--fg2)}
-.site[dir=rtl] .thanks p{font-weight:400;font-size:20px}
+/* final call */
+.end{position:relative;margin-top:130px;padding:110px 0 90px;text-align:center;overflow:hidden}
+.esky{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,#0F2747 30%,#24578A 62%,#B9AE9C 86%,#E7B583 100%)}
+.esky:after{content:"";position:absolute;inset:0;background:radial-gradient(34% 60% at 76% 100%,rgba(246,195,91,.55),rgba(246,195,91,0) 70%)}
+.ein{position:relative}
+.elg{width:84px;height:84px;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 60px rgba(246,195,91,.25)}
+.end h2{margin-top:26px}
+.end p{color:#F1F5F4}
+.end .btn{margin-top:30px}
+.end .thanks{margin-top:44px;font-size:16px;font-weight:500;color:#12304E}
+/* footer */
 .foot{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0 40px;font-size:14px;color:var(--muted)}
 .fl{display:flex;gap:26px}
 .fl a{color:var(--fg2);min-height:44px;display:inline-flex;align-items:center}
-@container (max-width:1000px){
- .steps3{grid-template-columns:1fr;max-width:540px;margin-inline:auto}
- .safe{grid-template-columns:1fr;gap:26px}
+/* tablet */
+@media (max-width:980px){
+ .hgrid{grid-template-columns:1fr;gap:10px;padding:10px 0 200px;text-align:start}
+ .hv{display:none}
+ .steps3{grid-template-columns:1fr;max-width:540px;margin-inline:auto;gap:18px}
+ .rail,.st:before{display:none}
+ .tgrid{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;row-gap:34px}
+ .ttxt,.stage,.chap{grid-column:1;grid-row:auto}
+ .ttxt{order:1}.stage{order:2}.chap{order:3}
+ .ttxt{text-align:center;width:100%;max-width:560px}
+ .chap{width:100%;max-width:560px;margin-top:0}
+ .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+ .know{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
 }
-@container (max-width:760px){
+/* phone */
+@media (max-width:560px){
  .wrap{padding:0 20px}
- .nav{height:68px}
- .brand .lg{width:34px;height:34px;border-radius:8px}
- .brand span{display:none}
- .lang{padding:0 14px;font-size:14px}
- .dtop{grid-template-columns:1fr;gap:0;padding:8px 0 104px;text-align:center;justify-items:center}
- .hv{order:-1;width:200px;height:200px;margin:0 0 14px}
- .hv:after{inset:26px}
- .hv .hph{width:100px}
- .hv .d1{top:10px}.hv .d2{bottom:40px;right:12px}
- .dtop h1{font-size:40px;max-width:10ch}.site[dir=rtl] .dtop h1{font-size:34px}
- .dtop .sub{font-size:16.5px;margin-top:14px}.site[dir=rtl] .dtop .sub{font-size:16px}
- .steps3{gap:16px;margin-top:-64px}
- .st{border-radius:24px}
- .st .vis{height:210px}.st .vis svg{width:185px;height:210px}
- .st .cap{padding:20px 20px 0}
- .st h3{font-size:18.5px}.st p{font-size:15px}
- .st .go{padding:18px 20px 20px}
- .btn{font-size:16px;padding:10px 18px}
- .safe{margin-top:64px;padding:26px 22px;border-radius:24px;gap:20px}
- .ico.big{width:60px;height:60px;border-radius:17px}.ico.big svg{width:30px;height:30px}
- .safe h2{margin-top:16px;font-size:27px}.site[dir=rtl] .safe h2{font-size:24px}
- .ck li{font-size:15.5px}
- .who{margin-top:64px}
- .who h2{font-size:30px}.site[dir=rtl] .who h2{font-size:26px}
- .who .lead{font-size:15.5px}
- .ctry{gap:8px;margin-top:20px}.ctry li{font-size:13.5px;padding:7px 12px}
- .two{grid-template-columns:1fr;gap:14px;margin-top:28px}
- .tile{padding:20px;gap:16px;align-items:flex-start}
- .days{width:72px;height:72px;border-radius:20px}.days strong{font-size:32px}
- .tile p{font-size:15px}
- .thanks{padding:72px 0 48px}
-  .thanks p{font-size:18.5px}.site[dir=rtl] .thanks p{font-size:17.5px}
+ .nav{height:72px}
+ .hero{min-height:100svh}
+ .hgrid{align-content:start;align-items:start;padding-top:28px}
+ .hero .sub{font-size:17.5px;margin-top:16px}
+ .site[dir=rtl] .hero .sub{font-size:17px}
+ .ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
+ .ctas .btn{width:100%}
+ .skynote{font-size:13.5px;margin-top:22px}
+ .land{height:110px}
+ .hgrid{padding-bottom:170px}
+ .steps{padding-top:80px}.steps3{margin-top:36px}
+ .tour{margin-top:90px;padding:70px 0}
+ .chap{grid-template-columns:1fr 1fr;gap:8px}
+ .chap button{min-height:52px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:14.5px;gap:8px;line-height:1.3;white-space:normal;align-items:center}
+ .site[dir=rtl] .chap button{font-size:14px}
+ .chap .tc{width:auto;font-size:13px}
+ .st .vis{height:160px}.st .vis svg{height:160px;width:150px}
+ .js .rv{filter:none}
+ .bigplay .pc{width:68px;height:68px}.bigplay .pc svg{width:26px;height:26px}
+ .bigplay{padding-bottom:22px;gap:8px}
+ .vid{width:min(360px,86vw)}
+ .shd p,.ttxt>p{font-size:16.5px}
+ .days{padding-top:90px}.dots{gap:5px}
+ .dgrid{grid-template-columns:1fr;gap:22px}
+ .know{padding-top:90px}.kc{padding:28px 24px}
+ .end{margin-top:90px;padding:80px 0 70px}
  .foot{flex-direction:column-reverse;gap:6px;padding:18px 0 32px;text-align:center}
  .fl{flex-wrap:wrap;justify-content:center;column-gap:18px}.fl a{white-space:nowrap}
 }
-@container (max-width:360px){
- .mail{white-space:normal;word-break:break-all}
- .dtop h1{font-size:36px}.site[dir=rtl] .dtop h1{font-size:31px}
-}
-@media (prefers-reduced-motion:no-preference){
- .hv .hph{animation:rise .9s var(--ease) both}
- .st{animation:up .7s var(--ease) both}
- .st:nth-child(2){animation-delay:.07s}.st:nth-child(3){animation-delay:.14s}
- .lang{transition:transform .16s ease-out}.lang:active{transform:scale(.97)}
-}
-@keyframes rise{from{opacity:0;translate:0 22px}}
-@keyframes up{from{opacity:0;translate:0 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{transition:none;opacity:1;transform:none;filter:none}.sky,.sun,.stars{transition:none}}
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs><linearGradient id="k1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2747"/><stop offset=".6" stop-color="#2D6592"/><stop offset=".82" stop-color="#E3A979"/></linearGradient><radialGradient id="h1"><stop offset="0" stop-color="#F6C35B" stop-opacity=".7"/><stop offset=".45" stop-color="#F6C35B" stop-opacity=".18"/><stop offset="1" stop-color="#F6C35B" stop-opacity="0"/></radialGradient><clipPath id="a1"><path d="M232 910L232 480C232 300 362 190 512 100C662 190 792 300 792 480L792 910Z"/></clipPath><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081428"/><stop offset=".38" stop-color="#0F2A4F"/><stop offset=".66" stop-color="#24578A"/><stop offset=".84" stop-color="#B9AE9C"/><stop offset=".9" stop-color="#E7B583"/></linearGradient></defs><symbol id="mk" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0A1117"/><g clip-path="url(#a1)"><rect width="1024" height="1024" fill="url(#k1)"/><path d="M250 700Q412 384 575 460" fill="none" stroke="#F6C35B" stroke-width="22" stroke-linecap="round"/><circle cx="575" cy="460" r="190" fill="url(#h1)"/><polygon points="575,378 599,402 633,402 633,436 657,460 633,484 633,518 599,518 575,542 551,518 517,518 517,484 493,460 517,436 517,402 551,402" fill="#F6C35B"/><circle cx="575" cy="460" r="27" fill="#FCE7B0"/><path d="M0 1024L0 706Q256 700 512 708T1024 723L1024 1024Z" fill="#1D2D33"/><path d="M0 1024L0 787Q300 785 600 803T1024 786L1024 1024Z" fill="#152127"/></g><path d="M232 910L232 480C232 300 362 190 512 100C662 190 792 300 792 480L792 910Z" fill="none" stroke="#F6C35B" stroke-opacity=".9" stroke-width="22" stroke-linejoin="round"/></symbol></defs></svg>
-<div class="site" lang="en" dir="ltr"><header class="dhead"><div class="stars"></div><div class="wrap">
-<nav class="nav"><a class="brand" href="./"><svg class="lg" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mk"/></svg><b>Arihna</b><span>أرحنا</span></a><a class="lang" href="ar/android-test.html" lang="ar" hreflang="ar">العربية</a></nav>
-<div class="dtop"><div><h1>Try Arihna on Android early</h1><p class="sub">Version 1.3, before it reaches Google Play for everyone.</p></div><div class="hv" aria-hidden="true"><span class="dot d1"></span><span class="dot d2"></span><svg class="hph" viewBox="0 0 180 330" aria-hidden="true"><rect x="10" y="10" width="160" height="310" rx="30" fill="#0B0F12" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><rect x="16" y="16" width="148" height="298" rx="25" fill="url(#hs)"/><circle cx="90" cy="30" r="3.5" fill="#05080A"/><g fill="#fff"><circle cx="42" cy="62" r="1" opacity=".7"/><circle cx="128" cy="48" r="1.2" opacity=".6"/><circle cx="140" cy="96" r=".9" opacity=".5"/><circle cx="58" cy="104" r=".8" opacity=".5"/><circle cx="100" cy="70" r=".9" opacity=".6"/></g><clipPath id="hc"><rect x="56" y="104" width="68" height="68" rx="17"/></clipPath><g clip-path="url(#hc)"><use href="#mk" x="56" y="104" width="68" height="68"/></g><text x="90" y="198" text-anchor="middle" font-size="16" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="68" y="208" width="44" height="20" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/><text x="90" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#C9D4D3">1.3</text><path d="M16 276Q60 268 90 272T164 270V289a25 25 0 0 1-25 25H41a25 25 0 0 1-25-25Z" fill="#1D2D33"/><path d="M16 292Q70 288 110 294T164 290V289a25 25 0 0 1-25 25H41a25 25 0 0 1-25-25Z" fill="#152127"/></svg></div></div></div></header>
-<main class="wrap">
-<h2 class="vh">Three steps</h2>
-<ol class="steps3">
-<li class="st t1"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing the Arihna testers group with a Join group button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="48" y="52" width="124" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="46" y="76" width="128" height="150" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.09)"/><circle cx="110" cy="110" r="20" fill="rgba(124,170,224,.16)"/><g fill="none" stroke="#9CC4EE" stroke-width="2" stroke-linecap="round"><circle cx="105" cy="106" r="4.6"/><circle cx="117" cy="107.5" r="3.6"/><path d="M96.5 119c1.2-4.2 4.4-6.4 8.5-6.4s7.3 2.2 8.5 6.4"/><path d="M115.5 113.4c3.4-.2 6.2 1.7 7.3 5.4"/></g><text x="110" y="152" text-anchor="middle" font-size="11.5" font-weight="500" fill="#F1F5F4">Arihna testers</text><rect x="76" y="161" width="68" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="52" y="180" width="116" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Join group</text><circle cx="160" cy="212" r="10" fill="none" stroke="#7BE3BE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="160" cy="212" r="4.5" fill="#F1F5F4" fill-opacity=".9"/><rect x="46" y="238" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">1</span><div><h3>Join the testers group</h3><p>Sign in to Google Groups with the Google account you use on your phone.</p></div></div><div class="go"><a class="btn" data-link="GROUP_URL" href="https://groups.google.com/g/arihna-testers" rel="noopener">Join the group<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-<li class="st t2"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing the Arihna testing invitation with a Become a tester button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><clipPath id="c2"><rect x="87" y="66" width="46" height="46" rx="12"/></clipPath><rect x="46" y="52" width="128" height="170" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.09)"/><g clip-path="url(#c2)"><use href="#mk" x="87" y="66" width="46" height="46"/></g><circle cx="140" cy="70" r="10" fill="#7BE3BE"/><path d="M135.5 70.2l3 3 6-6.2" fill="none" stroke="#06221A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="130" text-anchor="middle" font-size="12.5" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="68" y="139" width="84" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="80" y="150" width="60" height="5" rx="2.5" fill="rgba(255,255,255,.1)"/><rect x="54" y="170" width="112" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Become a tester</text><rect x="46" y="234" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">2</span><div><h3>Become a tester</h3><p>Accept the invitation on Google Play, with the same Google account.</p></div></div><div class="go"><a class="btn" data-link="OPTIN_URL" href="https://play.google.com/apps/testing/com.amrhafez.arihna" rel="noopener">Accept on Google Play<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-<li class="st t3"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing Arihna on Google Play with an Install button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><clipPath id="c3"><rect x="86" y="56" width="48" height="48" rx="12"/></clipPath><g clip-path="url(#c3)"><use href="#mk" x="86" y="56" width="48" height="48"/></g><text x="110" y="122" text-anchor="middle" font-size="12.5" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="72" y="131" width="76" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="50" y="150" width="120" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Install</text><rect x="46" y="194" width="128" height="36" rx="13" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/><g fill="none" stroke="#C9D4D3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M72 207a7 7 0 1 0 1.6 7.4"/><path d="M73.5 202.5v5h-5"/></g><text x="120" y="216" text-anchor="middle" font-size="10" fill="#C9D4D3">Updates arrive</text><rect x="46" y="240" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">3</span><div><h3>Install Arihna</h3><p>Install it from Google Play. Updates then arrive like any other app.</p></div></div><div class="go"><a class="btn" data-link="PLAY_URL" href="https://play.google.com/store/apps/details?id=com.amrhafez.arihna" rel="noopener">Open Google Play<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-</ol>
-<section class="tour"><h2>A short tour</h2><p class="lead">The first steps, in 47 seconds. No sound.</p><div class="vid"><video controls preload="none" playsinline poster="film/android-tour-en.webp" width="1080" height="1350" aria-label="A short illustrated tour of the first steps: joining, installing, allowing alerts, adding a widget and sending feedback"><source src="film/android-tour-en.mp4" type="video/mp4"></video></div></section>
-<section class="safe"><div><span class="ico big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><h2>Nothing is collected here</h2></div><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Google handles joining and installing.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Only the Arihna team, who manage the Google group, can see your email.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>You can leave at any time from the same Google Play link.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="in">The app itself collects no personal data. <a href="privacy.html">Read the privacy policy</a></span></li></ul></section>
-<section class="who"><h2>For friends and family</h2><p class="lead">In ten countries</p><ul class="ctry"><li>United Arab Emirates</li><li>Saudi Arabia</li><li>Egypt</li><li>Jordan</li><li>Qatar</li><li>Oman</li><li>Bahrain</li><li>United Kingdom</li><li>United States</li><li>Canada</li></ul>
-<div class="two"><div class="tile"><div class="days" aria-hidden="true"><strong>14</strong><small>days</small></div><p>Please keep Arihna installed for at least 14 days.</p></div><div class="tile"><span class="ico sky big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span><p class="in"><b>Feedback</b>Send it from the app menu, under Support, or write to <a class="mail" href="mailto:arihna.app@gmail.com">arihna.app@gmail.com</a>.</p></div></div></section>
-<div class="thanks"><p>Thank you for trying Arihna early.</p></div>
+<div class="site" lang="en" dir="ltr">
+<header class="hero" id="top"><div class="sky" id="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="sun" id="sun"></div><svg class="moon" id="moon" viewBox="-22 -22 44 44"><circle r="20" fill="rgba(241,245,244,.12)"/><path id="moonlit" fill="#F1F5F4" d=""/></svg><div class="land"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V96Q360 70 720 100T1440 84V220Z" fill="#16262D"/><path d="M0 220V150Q420 134 860 160T1440 146V220Z" fill="#0F1A20"/><path d="M0 220V196Q480 186 960 204T1440 194V220Z" fill="#0A1117"/></svg></div></div>
+<div class="wrap"><nav class="nav"><a class="brand" href="./"><svg class="lg" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mk"/></svg><b>Arihna</b><span>أرحنا</span></a><a class="lang" href="ar/android-test.html" lang="ar" hreflang="ar">العربية</a></nav>
+<div class="hgrid"><div class="htxt"><h1 class="rv in">Try Arihna on Android <span class="nw">before everyone</span></h1><p class="sub rv in" style="--d:120ms">Version 1.3, for friends and family. Join in three steps with your Google account, and help shape the release.</p>
+<div class="ctas rv in" style="--d:220ms"><a class="btn" href="#steps">Join in three steps<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn ghost" href="#tour"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Watch the tour<span class="dur">47 s</span></a></div>
+</div>
+<div class="hv rv in" style="--d:160ms" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><svg class="hph" id="hph" viewBox="0 0 180 330" aria-hidden="true"><rect x="10" y="10" width="160" height="310" rx="30" fill="#0B0F12" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><rect x="16" y="16" width="148" height="298" rx="25" fill="url(#hs2)"/><circle cx="90" cy="30" r="3.5" fill="#05080A"/><g fill="#fff"><circle cx="42" cy="62" r="1" opacity=".7"/><circle cx="128" cy="48" r="1.2" opacity=".6"/><circle cx="140" cy="96" r=".9" opacity=".5"/><circle cx="58" cy="104" r=".8" opacity=".5"/><circle cx="100" cy="70" r=".9" opacity=".6"/></g><clipPath id="hc"><rect x="56" y="104" width="68" height="68" rx="17"/></clipPath><g clip-path="url(#hc)"><use href="#mk" x="56" y="104" width="68" height="68"/></g><text x="90" y="198" text-anchor="middle" font-size="16" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="68" y="208" width="44" height="20" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/><text x="90" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#C9D4D3">1.3</text><path d="M16 276Q60 268 90 272T164 270V289a25 25 0 0 1-25 25H41a25 25 0 0 1-25-25Z" fill="#1D2D33"/><path d="M16 292Q70 288 110 294T164 290V289a25 25 0 0 1-25 25H41a25 25 0 0 1-25-25Z" fill="#152127"/><defs><linearGradient id="hs2" x1="0" y1="0" x2="0" y2="1"><stop id="g0" offset="0" stop-color="#081428"/><stop id="g1" offset=".45" stop-color="#0F2A4F"/><stop id="g2" offset=".75" stop-color="#24578A"/><stop id="g3" offset=".92" stop-color="#E7B583"/></linearGradient></defs></svg></div></div></div><div class="hfoot"><div class="wrap"><p class="skynote">This sky follows the clock on your phone.</p></div></div></header>
+<main>
+<section class="steps wrap" id="steps"><div class="shd rv"><h2>Join in three steps</h2><p>Use the same Google account each time.</p></div>
+<ol class="steps3"><span class="rail" aria-hidden="true"><span class="fill"></span></span><li class="st rv" style="--d:0ms"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing the Arihna testers group with a Join group button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="48" y="52" width="124" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="46" y="76" width="128" height="150" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.09)"/><circle cx="110" cy="110" r="20" fill="rgba(255,255,255,.08)"/><g fill="none" stroke="#F1F5F4" stroke-width="2" stroke-linecap="round"><circle cx="105" cy="106" r="4.6"/><circle cx="117" cy="107.5" r="3.6"/><path d="M96.5 119c1.2-4.2 4.4-6.4 8.5-6.4s7.3 2.2 8.5 6.4"/><path d="M115.5 113.4c3.4-.2 6.2 1.7 7.3 5.4"/></g><text x="110" y="152" text-anchor="middle" font-size="11.5" font-weight="500" fill="#F1F5F4">Arihna testers</text><rect x="76" y="161" width="68" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="52" y="180" width="116" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Join group</text><circle cx="160" cy="212" r="10" fill="none" stroke="#7BE3BE" stroke-opacity=".55" stroke-width="1.5"/><circle cx="160" cy="212" r="4.5" fill="#F1F5F4" fill-opacity=".9"/><rect x="46" y="238" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">1</span><div><h3>Join the testers group</h3><p>Sign in to Google Groups with the Google account you use on your phone.</p></div></div><div class="go"><a class="btn" data-link="GROUP_URL" href="https://groups.google.com/g/arihna-testers" rel="noopener">Join the group<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li><li class="st rv" style="--d:90ms"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing the Arihna testing invitation with a Become a tester button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><clipPath id="c2"><rect x="87" y="66" width="46" height="46" rx="12"/></clipPath><rect x="46" y="52" width="128" height="170" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.09)"/><g clip-path="url(#c2)"><use href="#mk" x="87" y="66" width="46" height="46"/></g><circle cx="140" cy="70" r="10" fill="#7BE3BE"/><path d="M135.5 70.2l3 3 6-6.2" fill="none" stroke="#06221A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="130" text-anchor="middle" font-size="12.5" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="68" y="139" width="84" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="80" y="150" width="60" height="5" rx="2.5" fill="rgba(255,255,255,.1)"/><rect x="54" y="170" width="112" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Become a tester</text><rect x="46" y="234" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">2</span><div><h3>Become a tester</h3><p>Accept the invitation on Google Play, with the same Google account.</p></div></div><div class="go"><a class="btn" data-link="OPTIN_URL" href="https://play.google.com/apps/testing/com.amrhafez.arihna" rel="noopener">Accept on Google Play<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li><li class="st rv" style="--d:180ms"><div class="vis"><svg viewBox="0 0 220 250" role="img" aria-label="Phone showing Arihna on Google Play with an Install button"><rect x="30" y="18" width="160" height="290" rx="28" fill="#0B0F12" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><rect x="36" y="24" width="148" height="278" rx="23" fill="#0E1B2A"/><circle cx="110" cy="37" r="3.5" fill="#05080A"/><rect x="50" y="35" width="16" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="156" y="35" width="14" height="4" rx="2" fill="rgba(255,255,255,.3)"/><clipPath id="c3"><rect x="86" y="56" width="48" height="48" rx="12"/></clipPath><g clip-path="url(#c3)"><use href="#mk" x="86" y="56" width="48" height="48"/></g><text x="110" y="122" text-anchor="middle" font-size="12.5" font-weight="500" fill="#F1F5F4">Arihna</text><rect x="72" y="131" width="76" height="5" rx="2.5" fill="rgba(255,255,255,.16)"/><rect x="50" y="150" width="120" height="30" rx="15" fill="#7BE3BE"/><text x="110" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#06221A">Install</text><rect x="46" y="194" width="128" height="36" rx="13" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/><g fill="none" stroke="#C9D4D3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M72 207a7 7 0 1 0 1.6 7.4"/><path d="M73.5 202.5v5h-5"/></g><text x="120" y="216" text-anchor="middle" font-size="10" fill="#C9D4D3">Updates arrive</text><rect x="46" y="240" width="128" height="40" rx="14" fill="rgba(255,255,255,.04)"/></svg></div><div class="cap"><span class="num">3</span><div><h3>Install Arihna</h3><p>Install it from Google Play. Updates then arrive like any other app.</p><p class="wn">If Google Play says the app isn't available yet, wait a few minutes and open the link again.</p></div></div><div class="go"><a class="btn" data-link="PLAY_URL" href="https://play.google.com/store/apps/details?id=com.amrhafez.arihna" rel="noopener">Open Google Play<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li></ol></section>
+<section class="tour" id="tour"><div class="wrap tgrid"><div class="ttxt rv"><h2>See it before you start</h2><p>A 47-second tour of the first steps. No sound.</p>
+</div><ol class="chap rv" style="--d:80ms" aria-label="Jump to a part of the tour"><li><button type="button" data-t="3.4"><span class="tc">0:03</span><span>Join the group</span></button></li><li><button type="button" data-t="7.9"><span class="tc">0:07</span><span>Become a tester</span></button></li><li><button type="button" data-t="12.4"><span class="tc">0:12</span><span>Install</span></button></li><li><button type="button" data-t="16.9"><span class="tc">0:16</span><span>Use My location</span></button></li><li><button type="button" data-t="22.0"><span class="tc">0:22</span><span>Allow notifications and alarms</span></button></li><li><button type="button" data-t="29.0"><span class="tc">0:29</span><span>Add a widget</span></button></li><li><button type="button" data-t="34.4"><span class="tc">0:34</span><span>Keep it 14 days</span></button></li><li><button type="button" data-t="38.2"><span class="tc">0:38</span><span>Send feedback</span></button></li></ol>
+<div class="stage rv" style="--d:120ms"><div class="vid"><video id="vid" preload="none" playsinline poster="film/android-tour-en.webp" width="1080" height="1350" aria-label="A short illustrated tour of the first steps: joining, installing, allowing alerts, adding a widget and sending feedback"><source src="film/android-tour-en.mp4" type="video/mp4"></video>
+<button type="button" class="bigplay" id="bigplay"><span class="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="pl">Play the tour</span></button></div></div></div></section>
+<section class="days wrap"><div class="shd rv"><h2>Your 14 days</h2><p>Google asks that testers keep the app for at least 14 days. Here is what helps us most.</p></div>
+<div class="track rv" aria-hidden="true"><div class="dots" id="dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div></div>
+<ol class="dgrid"><li class="dy rv" style="--d:0ms"><span class="dl">Day 1</span><h3>Set it up</h3><p>Choose your place, allow the alerts and add a widget.</p></li><li class="dy rv" style="--d:90ms"><span class="dl">Days 2 to 7</span><h3>Compare</h3><p>Check the times against your mosque, and try the Qibla.</p></li><li class="dy rv" style="--d:180ms"><span class="dl">Days 8 to 14</span><h3>Make it part of your day</h3><p>Use it as you normally would, and tell us what you notice.</p></li><li class="dy rv" style="--d:270ms"><span class="dl">Each prayer</span><h3>Listen</h3><p>Tell us if an adhan comes late, early or not at all.</p></li></ol></section>
+<section class="know wrap"><div class="kc safe rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><h2>Nothing is collected here</h2><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Google handles joining and installing.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Only the Arihna team, who manage the Google group, can see your email.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>You can leave at any time from the same Google Play link.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>The app itself collects no personal data. <a href="privacy.html">Read the privacy policy</a></span></li></ul></div>
+<div class="kc where rv" style="--d:90ms"><span class="ico sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg></span><h2>In ten countries</h2><p class="kp">Times follow each country's published timetable, or the method its mosques use.</p><ul class="ctry"><li>United Arab Emirates</li><li>Saudi Arabia</li><li>Egypt</li><li>Jordan</li><li>Qatar</li><li>Oman</li><li>Bahrain</li><li>United Kingdom</li><li>United States</li><li>Canada</li></ul>
+<div class="fb"><span class="ico sky sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span><p><b>Feedback</b>Send it from the app menu, under Support, or write to <a class="mail" href="mailto:arihna.app@gmail.com">arihna.app@gmail.com</a>.</p></div></div></section>
+<section class="end"><div class="esky" aria-hidden="true"></div><div class="wrap ein rv"><svg class="elg" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mk"/></svg><h2>Ready when you are</h2><p>Start with step 1, on your Android phone.</p>
+<a class="btn" data-link="GROUP_URL" href="https://groups.google.com/g/arihna-testers" rel="noopener">Join the testers group<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="thanks">Thank you for trying Arihna early.</p></div></section>
 </main>
 <div class="wrap"><footer class="foot"><span>© 2026 Amr Hafez. All rights reserved</span><nav class="fl"><a href="./">Arihna</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a class="mail" href="mailto:arihna.app@gmail.com">arihna.app@gmail.com</a></nav></footer></div></div>
+<script>(function(){var d=document,R=d.documentElement;R.classList.add('js');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Live sky: follows the visitor's local time of day (never their location). The sun moves the same way in both languages. */
+/* Palettes from the design language: Night, Twilight (dawn), Day; dusk keeps the site's horizon sky */
+var P={night:['#060C21','#0E1A3F','#18264F','#24325C','#24325C'],dawn:['#111A44','#2B2E70','#6B4A8E','#B8708F','#CF7896'],day:['#0D2A50','#215489','#4A7DAE','#9E9E98','#CDB28E'],dusk:['#081428','#0F2A4F','#24578A','#B9AE9C','#E7B583']};
+function sky(){var n=new Date(),h=n.getHours()+n.getMinutes()/60,ph=h<5||h>=19.5?'night':h<7?'dawn':h<16.5?'day':'dusk',c=P[ph],s=d.getElementById('sky');if(!s)return;
+ for(var i=0;i<5;i++)s.style.setProperty('--s'+i,c[i]);
+ var t=Math.max(-.06,Math.min(1.06,(h-6)/12.5)),up=ph!=='night';
+ s.style.setProperty('--sx',(10+78*t)+'%');var ph2=innerWidth<561,amp=ph2?17:16;s.style.setProperty('--sy',(90-Math.sin(Math.PI*Math.max(0,Math.min(1,t)))*amp)+'%');
+ s.style.setProperty('--so',up?1:0);s.style.setProperty('--st',ph==='night'?.95:ph==='day'?0:.35);
+ ['g0','g1','g2','g3'].forEach(function(id,i){var g=d.getElementById(id);if(g)g.setAttribute('stop-color',c[[0,1,2,4][i]])});
+ /* Moon at night, on the same low arc, with its phase from the date (no location) */
+ var mo=ph==='night';s.style.setProperty('--mo',mo?1:0);
+ if(mo){var hn=h<12?h+24:h,u=Math.max(0,Math.min(1,(hn-19.5)/9.5));s.style.setProperty('--mx',(12+76*u)+'%');s.style.setProperty('--my',(90-Math.sin(Math.PI*u)*amp)+'%');
+  var syn=29.530588853,age=(((n.getTime()-Date.UTC(2000,0,6,18,14))/864e5)%syn+syn)%syn,f=(1-Math.cos(2*Math.PI*age/syn))/2,r=20,rx=Math.abs(1-2*f)*r,wax=age<syn/2,
+   dd=wax?'M0 -20A20 20 0 0 1 0 20A'+rx+' 20 0 0 '+(f<.5?0:1)+' 0 -20Z':'M0 -20A20 20 0 0 0 0 20A'+rx+' 20 0 0 '+(f<.5?1:0)+' 0 -20Z',lp=d.getElementById('moonlit');if(lp)lp.setAttribute('d',dd)}}
+sky();setInterval(sky,60000);
+/* Reveal on scroll */
+var els=[].slice.call(d.querySelectorAll('.rv:not(.in)'));
+if(!('IntersectionObserver' in window)||rm){els.forEach(function(e){e.classList.add('in')})}else{
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+ els.forEach(function(e){io.observe(e)})}
+/* Steps rail fills as the steps come into view */
+var st=d.querySelector('.steps3'),rail=d.querySelector('.rail');
+function rp(){if(!st||!rail)return;var r=st.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height*.8)));rail.style.setProperty('--p',rm?1:p.toFixed(3))}
+addEventListener('scroll',rp,{passive:true});rp();
+/* Tour: big play button, chapters, current chapter */
+var v=d.getElementById('vid'),box=v&&v.parentNode,bp=d.getElementById('bigplay'),cb=[].slice.call(d.querySelectorAll('.chap button'));
+function go(t){if(!v)return;v.controls=true;box.classList.add('playing');
+ var seek=function(){try{v.currentTime=t}catch(e){}};if(v.readyState>0)seek();else v.addEventListener('loadedmetadata',seek,{once:true});
+ var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if(bp)bp.addEventListener('click',function(){go(v.currentTime||0);v.focus()});
+cb.forEach(function(b){b.addEventListener('click',function(){go(parseFloat(b.getAttribute('data-t')));if(innerWidth<981)box.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})})});
+if(v){v.addEventListener('play',function(){box.classList.add('playing');v.controls=true});
+ v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;cb.forEach(function(b,i){if(t>=parseFloat(b.getAttribute('data-t'))-.05)k=i});cb.forEach(function(b,i){b.classList.toggle('on',i===k);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})})}
+})();
+</script>
 </body>
 </html>
