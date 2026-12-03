@@ -20,7 +20,7 @@ C = {
   steps=[('Join the testers group','Sign in to Google Groups with the Google account you use on your phone.','Join the group'),
          ('Become a tester','Accept the invitation on Google Play, with the same Google account.','Accept on Google Play'),
          ('Install Arihna','Install it from Google Play. Updates then arrive like any other app.','Open Google Play')],
-  wait_note='Do the steps in order: Google Play shows Arihna only after step 2. If it says Item not found, shows an error or says the app isn\'t available, check that the Play Store uses the same Google account, wait a few minutes and open the link again.',
+  wait_note=('Wait a few minutes after step 2', ['If Google Play says <bdi>“Item not found”</bdi>, wait, then open the link again.', 'Use the same Google account in the Play Store.']),
   tour_h='See it before you start', tour_p='A 47-second tour of the first steps. No sound.', play='Play the tour',
   chapters=[(3.4,'Join the group'),(7.9,'Become a tester'),(12.4,'Install'),(16.9,'Use My location'),(22.0,'Allow notifications and alarms'),(29.0,'Add a widget'),(34.4,'Keep it 14 days'),(38.2,'Send feedback')],
   chap_label='Jump to a part of the tour',
@@ -51,7 +51,7 @@ C = {
   steps=[('انضم إلى مجموعة المختبرين','سجّل الدخول إلى مجموعات <bdi>Google</bdi> بحساب <bdi>Google</bdi> الذي تستخدمه على هاتفك.','انضم إلى المجموعة'),
          ('كن مختبِرًا','اقبل الدعوة على <bdi>Google Play</bdi>، بحساب <bdi>Google</bdi> نفسه.','اقبل الدعوة على <bdi>Google Play</bdi>'),
          ('ثبّت أرحنا','ثبّته من <bdi>Google Play</bdi>، وستصلك التحديثات بعدها كأي تطبيق آخر.','افتح <bdi>Google Play</bdi>')],
-  wait_note='اتبع الخطوات بالترتيب: لا يظهر أرحنا في <bdi>Google Play</bdi> إلا بعد الخطوة 2. وإن ظهرت رسالة <bdi>Item not found</bdi> أو رسالة خطأ أو أن التطبيق غير متاح، فتأكد أن متجر <bdi>Play</bdi> يستخدم حساب <bdi>Google</bdi> نفسه، ثم انتظر بضع دقائق وافتح الرابط مرة أخرى.',
+  wait_note=('انتظر بضع دقائق بعد الخطوة 2', ['إن ظهرت رسالة <bdi>“Item not found”</bdi>، فانتظر ثم افتح الرابط مرة أخرى.', 'استخدم حساب <bdi>Google</bdi> نفسه في متجر <bdi>Play</bdi>.']),
   tour_h='شاهده قبل أن تبدأ', tour_p='فيديو قصير للخطوات الأولى، مدته 47 ثانية وبلا صوت.', play='شغّل الفيديو',
   chapters=[(3.4,'انضم إلى المجموعة'),(7.9,'كن مختبِرًا'),(12.4,'ثبّت التطبيق'),(16.9,'اختر موقعي'),(22.0,'اسمح بالإشعارات والمنبّهات'),(29.0,'أضف أداة'),(34.4,'أبقِه 14 يومًا'),(38.2,'أرسل ملاحظاتك')],
   chap_label='انتقل إلى جزء من الفيديو',
@@ -126,8 +126,9 @@ def build(lang):
         key = LINK_ORDER[i]
         if i == 0:  # neutral glyph instead of the third (blue) accent
             v = v.replace('#9CC4EE', '#F1F5F4').replace('rgba(124,170,224,.16)', 'rgba(255,255,255,.08)')
-        note = f'<p class="wn">{t["wait_note"]}</p>' if i == 2 else ''
-        steps += (f'<li class="st rv" style="--d:{i*90}ms"><div class="vis">{v}</div><div class="cap"><span class="num">{i+1}</span><div><h3>{h}</h3><p>{p}</p>{note}</div></div>'
+        wt, wl = t['wait_note']
+        note = (f'<div class="wn" role="note"><div class="wnh">{ti("clock-hour-4")}<b>{wt}</b></div><ul>' + ''.join(f'<li>{x}</li>' for x in wl) + '</ul></div>') if i == 2 else ''
+        steps += (f'<li class="st rv" style="--d:{i*90}ms"><div class="vis">{v}</div><div class="cap"><span class="num">{i+1}</span><div><h3>{h}</h3><p>{p}</p></div></div>{note}'
                   f'<div class="go"><a class="btn" data-link="{key}" href="{LINKS[key]}" rel="noopener">{b}{ARROW}</a></div></li>')
     chap = ''.join(f'<li><button type="button" data-t="{s}"><span class="ci">{ti(CHAP_IC[k])}</span><span class="cn">{n}</span><span class="tc">0:{int(s):02d}</span></button></li>' for k, (s, n) in enumerate(t['chapters']))
     days = ''
