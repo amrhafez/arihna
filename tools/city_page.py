@@ -11,6 +11,8 @@ a small inline script picks today's row and the next prayer by the UAE clock. It
 Refresh: re-export and rebuild about once a month, so the file always reaches a few months ahead.
 """
 import json, html, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_art
 
 CTRY = {
  "ae": dict(zone="Asia/Dubai", order=["abu-dhabi", "dubai", "sharjah", "al-ain", "ajman", "umm-al-quwain", "ras-al-khaimah", "fujairah"],
@@ -132,6 +134,7 @@ def page(cc, slug, lang):
     deg = f"{az:.1f}°"; dist = f"{round(km):,}"
     times = D["cities"][slug]["times"]; days = D["days"]; hij = D["hijri"][lang]
     pre = "../../../" if rtl else "../../"
+    SEP = "، " if rtl else " · "
     self_href = f"https://getarihna.com/{'ar/' if rtl else ''}prayer-times/{slug}/"
     L = {
      "en": dict(title=f"{city} Prayer Times Today, {M['en_t']} | Arihna",
@@ -147,7 +150,7 @@ def page(cc, slug, lang):
      "ar": dict(title=f"مواقيت الصلاة في {city} اليوم، {M['ar_t']} | أرحنا",
        desc=f"مواقيت الصلاة اليوم في {city} من {Kl['auth']}: الفجر والشروق والظهر والعصر{' والعصر على المذهب الحنفي' if HAN else ''} والمغرب والعشاء، ومواقيت الأيام الثلاثين القادمة واتجاه القبلة. تطبيق أرحنا مجاني، بلا إعلانات ولا جمع بيانات.",
        h1=f"مواقيت الصلاة في {city}", src=Kl["src"].format(c=city), calc=Kl["calc"], week="هذا الأسبوع", day="اليوم", qibla="القبلة",
-       qline=f"من الشمال الحقيقي · {wind} · {dist} كيلومترًا إلى الكعبة", occ="المناسبة القادمة", app="السماء والعد التنازلي والتنبيهات، في التطبيق",
+       qline=f"من الشمال الحقيقي، جهة {wind}، و{dist} كيلومترًا إلى الكعبة", occ="المناسبة القادمة", app="السماء والعد التنازلي والتنبيهات، في التطبيق",
        applead="يرسم أرحنا هذه المواقيت على مسار الشمس الحقيقي، مع بوصلة القبلة والقمر والتقويم الهجري. مجاني، وسيبقى مجانيًا. بلا إعلانات، ولا نجمع أي بيانات.",
        hub=M["ar_h"], ram=f"إمساكية رمضان 2027 في {city}", ramline="السحور والإفطار لكل يوم من الشهر، مع ساعات الصيام", han="العصر على المذهب الحنفي", month="الأيام الثلاثون القادمة",
        faq="أسئلة", q1="المواقيت تختلف عن المسجد بدقيقة؟", a1=Kl["a1"],
@@ -176,7 +179,7 @@ def page(cc, slug, lang):
     ev0 = evs[0]
     def evline(ev, n):
         when = L["today"] if n == 0 else L["tomorrow"] if n == 1 else (("بعد يومين" if n == 2 else f"بعد {n} أيام" if 3 <= n % 100 <= 10 else f"بعد {n} يومًا") if rtl else L["indays"].format(n=n))
-        return f'{ev[2]}{" · " + L["exp"] if ev[3] else ""} · {when}'
+        return f'{ev[2]}{SEP + L["exp"] if ev[3] else ""}{SEP}{when}'
     import datetime
     n0 = (datetime.date.fromisoformat(ev0[0]) - datetime.date(d0["y"], d0["m"], d0["d"])).days
     OFFI = D.get("official", {}).get(slug) or [1] * len(days)
@@ -219,7 +222,7 @@ def page(cc, slug, lang):
 @font-face{{font-family:'Outfit';font-weight:500;font-display:swap;src:url({pre}fonts/Outfit-500.woff2) format('woff2')}}
 @font-face{{font-family:'Noto Sans Arabic';font-weight:400;font-display:swap;src:url({pre}fonts/NotoSansArabic-400.woff2) format('woff2')}}
 @font-face{{font-family:'Noto Sans Arabic';font-weight:500;font-display:swap;src:url({pre}fonts/NotoSansArabic-500.woff2) format('woff2')}}
-:root{{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#7BE3BE;--sun:#F6C35B;color-scheme:dark}}
+:root{{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#8ACFBF;--sun:#F6C35B;color-scheme:dark}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--ink);color:var(--fg);font-family:{"'Noto Sans Arabic','Outfit'" if rtl else "'Outfit','Noto Sans Arabic'"},system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}}
 ::selection{{background:rgba(246,195,91,.35);color:#fff}}
@@ -238,9 +241,9 @@ h1{{margin:0;font-size:clamp(28px,6vw,40px);font-weight:500;letter-spacing:-.01e
 .times li{{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);text-align:center}}
 .times .n{{display:block;font-size:13.5px;color:var(--fg2)}}.times b{{display:block;font-size:26px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}}.times small{{font-size:12px;color:var(--muted)}}
 .times li.minor b{{color:var(--fg2)}}
-.times li.nx{{background:rgba(123,227,190,.12);box-shadow:inset 0 0 0 1px rgba(123,227,190,.42)}}.times li.nx .n{{color:var(--accent)}}
+.times li.nx{{background:rgba(138,207,191,.12);box-shadow:inset 0 0 0 1px rgba(138,207,191,.42)}}.times li.nx .n{{color:var(--accent)}}
 .hero.old .times,.hero.old .date{{opacity:.35}}
-.src{{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(123,227,190,.1)}}.src svg{{width:14px;height:14px;flex:none}}.src.calc{{color:var(--fg2);background:rgba(255,255,255,.07)}}.src.calc svg{{display:none}}
+.src{{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(138,207,191,.1)}}.src svg{{width:14px;height:14px;flex:none}}.src.calc{{color:var(--fg2);background:rgba(255,255,255,.07)}}.src.calc svg{{display:none}}
 section{{margin-top:34px}}h2{{font-size:20px;font-weight:500;margin:0 0 12px}}
 .tw{{overflow-x:auto;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);background:var(--ink2)}}
 table{{border-collapse:collapse;width:100%;min-width:500px;font-size:14.5px;font-variant-numeric:tabular-nums}}
@@ -266,7 +269,7 @@ details p{{margin:0 0 15px;color:var(--fg2);font-size:15px;max-width:65ch}}
 .rl{{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:20px;text-decoration:none;background:linear-gradient(135deg,rgba(246,195,91,.12),rgba(246,195,91,.04));box-shadow:inset 0 0 0 1px rgba(246,195,91,.28);transition:transform 160ms cubic-bezier(.23,1,.32,1)}}.rl:active{{transform:scale(.98)}}
 .rl b{{display:block;font-size:18px;font-weight:500}}.rl span{{font-size:14px;color:var(--fg2)}}.rl svg{{width:22px;height:22px;flex:none;color:var(--sun)}}[dir=rtl] .rl svg{{transform:scaleX(-1)}}
 footer{{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}}footer a{{text-decoration:none}}
-</style>
+{site_art.CSS}</style>
 </head>
 <body>
 <div class="w">
@@ -275,8 +278,9 @@ footer{{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));bor
 <div class="hero">
 <p class="crumb"><a href="../{M['hub']}/">{L["hub"]}</a></p>
 <h1>{L["h1"]}</h1>
-<p class="date" id="date"><b>{gshort(d0, lang)}</b> · {html.escape(hij[0])}</p>
+<p class="date" id="date"><b>{gshort(d0, lang)}</b>{SEP}{html.escape(hij[0])}</p>
 <p class="cd" id="cd" aria-live="polite"></p>
+{site_art.sky()}
 <ul class="times" id="times">{tiles(t0)}</ul>
 {f'<p class="han">{L["han"]}: <b id="hant">{" ".join(hm(HAN[0], lang))}</b></p>' if HAN else ""}
 <span class="src{"" if OFFI[0] else " calc"}" id="srcw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="srct">{L["src"] if OFFI[0] else L["calc"]}</span></span>
@@ -285,7 +289,7 @@ footer{{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));bor
 <details class="mo"><summary>{L["month"]}</summary><div class="tw"><table{' class="hs"' if HAN else ""}><thead><tr><th scope="col">{L["day"]}</th>{head_cells}</tr></thead><tbody>{rows(0, 30)}</tbody></table></div></details></section>
 <section><a class="rl" href="{pre}{'ar/' if rtl else ''}ramadan/{slug}/"><div><b>{L["ram"]}</b><span>{L["ramline"]}</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></section>
 <section class="cards">
-<div class="card"><small>{L["qibla"]}</small><b>{deg if not mecca else ("Al-Masjid al-Haram" if not rtl else "المسجد الحرام")}</b><span>{L["qline"] if not mecca else ("The Kaaba is in Makkah: face it from wherever you pray." if not rtl else "الكعبة المشرفة في مكة، فاستقبلها حيثما صليت.")}</span></div>
+<div class="card{"" if mecca else " q"}">{"" if mecca else site_art.dial(az, lang)}<div><small>{L["qibla"]}</small><b>{deg if not mecca else ("Al-Masjid al-Haram" if not rtl else "المسجد الحرام")}</b><span>{L["qline"] if not mecca else ("The Kaaba is in Makkah: face it from wherever you pray." if not rtl else "الكعبة المشرفة في مكة، فاستقبلها حيثما صليت.")}</span></div></div>
 <div class="card"><small>{L["occ"]}</small><b id="evn">{ev0[1]}</b><span id="evd">{evline(ev0, n0)}</span></div>
 </section>
 <section class="app"><div><h2>{L["app"]}</h2><p>{L["applead"]}</p></div><a href="{STORE}{slug}-{lang}"><img src="{pre}img/badge-app-store.svg" alt="{L["dl"]}" width="150" height="50"></a></section>
@@ -296,26 +300,30 @@ footer{{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));bor
 </main>
 <footer><span>{L["rights"]}</span><span><a href="{pre}privacy.html{'?lang=ar' if rtl else ''}">{L["privacy"]}</a> · <a href="{pre}support.html{'?lang=ar' if rtl else ''}">{L["support"]}</a> · {L["upd"]}</span></footer>
 </div>
+<script>{site_art.SKY_JS}</script>
 <script>
 /* Today's times, this week and the next prayer, by the local clock ({K["zone"]}). Runs on the page only; nothing is sent anywhere. */
-(function(){{var D={J(DAYS)},E={J(evs)},N={J(NAMES[lang])},S={J({"nowin": L["nowin"], "exp": L["exp"], "today": L["today"], "tomorrow": L["tomorrow"], "indays": L["indays"], "old": L["old"], "src": L["src"], "calc": L["calc"]})},SUF={J(["AM", "PM"] if lang == "en" else ["ص", "م"])},AR={"true" if rtl else "false"};
+(function(){{var D={J(DAYS)},E={J(evs)},N={J(NAMES[lang])},S={J({"nowin": L["nowin"], "exp": L["exp"], "today": L["today"], "tomorrow": L["tomorrow"], "indays": L["indays"], "old": L["old"], "src": L["src"], "calc": L["calc"]})},SUF={J(["AM", "PM"] if lang == "en" else ["ص", "م"])},SEP={J(SEP)},AR={"true" if rtl else "false"};
 var f=new Intl.DateTimeFormat("en-CA",{{timeZone:"{loc.get("zone") or K["zone"]}",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}});
 function now(){{var p={{}};f.formatToParts(new Date()).forEach(function(x){{p[x.type]=x.value}});return {{d:p.year+"-"+p.month+"-"+p.day,m:(+p.hour)*60+(+p.minute)+(+p.second)/60}}}}
 function hm(m){{var h=Math.floor(m/60),mi=m%60;return [(h%12||12)+":"+(mi<10?"0":"")+mi,SUF[h<12?0:1]]}}
 function esc(s){{return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}}
 var day=null;
-function paint(i){{var d=D[i],li=document.querySelectorAll("#times li");document.getElementById("srct").textContent=d[4]?S.src:S.calc;document.getElementById("srcw").classList.toggle("calc",!d[4]);document.getElementById("date").innerHTML="<b>"+esc(d[1])+"</b> · "+esc(d[2]);
+function paint(i){{var d=D[i],li=document.querySelectorAll("#times li");document.getElementById("srct").textContent=d[4]?S.src:S.calc;document.getElementById("srcw").classList.toggle("calc",!d[4]);document.getElementById("date").innerHTML="<b>"+esc(d[1])+"</b>"+SEP+esc(d[2]);
  [].forEach.call(li,function(x,j){{var t=hm(d[3][j]);x.querySelector("b").textContent=t[0];x.querySelector("small").textContent=t[1]}});var hn=document.getElementById("hant");if(hn&&d.length>5)hn.textContent=hm(d[5]).join(" ");
  var o="";for(var k=i;k<Math.min(i+7,D.length);k++){{o+='<tr><th scope="row"><b>'+esc(D[k][1])+"</b><span>"+esc(D[k][2])+"</span></th>"+D[k][3].map(function(m){{return "<td>"+hm(m)[0]+"</td>"}}).join("")+(D[k].length>5?"<td>"+hm(D[k][5])[0]+"</td>":"")+"</tr>"}}document.getElementById("wkb").innerHTML=o;
  var t0=Date.parse(d[0]+"T00:00:00Z");for(var e=0;e<E.length;e++){{var n=Math.round((Date.parse(E[e][0]+"T00:00:00Z")-t0)/864e5);if(n>=0){{document.getElementById("evn").textContent=E[e][1];
-  document.getElementById("evd").textContent=E[e][2]+(E[e][3]?" · "+S.exp:"")+" · "+(n===0?S.today:n===1?S.tomorrow:AR?(n===2?"بعد يومين":(n%100>=3&&n%100<=10)?"بعد "+n+" أيام":"بعد "+n+" يومًا"):S.indays.replace("{{n}}",n));break}}}}}}
+  document.getElementById("evd").textContent=E[e][2]+(E[e][3]?SEP+S.exp:"")+SEP+(n===0?S.today:n===1?S.tomorrow:AR?(n===2?"بعد يومين":(n%100>=3&&n%100<=10)?"بعد "+n+" أيام":"بعد "+n+" يومًا"):S.indays.replace("{{n}}",n));break}}}}}}
 function run(){{var n=now(),i=-1;for(var k=0;k<D.length;k++)if(D[k][0]===n.d){{i=k;break}}var cd=document.getElementById("cd");
  if(i<0){{if(n.d>D[D.length-1][0]&&!run.old){{run.old=1;document.querySelector(".hero").classList.add("old");cd.textContent=S.old}}return}}
  if(i!==day){{day=i;paint(i)}}var t=D[i][3],li=document.querySelectorAll("#times li"),x=-1,at=0;
  for(var j=0;j<6;j++){{if(j===1)continue;if(t[j]>n.m){{x=j;at=t[j];break}}}}
  /* after Isha: tomorrow's Fajr */
  if(x<0&&D[i+1]){{x=0;at=D[i+1][3][0]+1440}}
- [].forEach.call(li,function(e,j){{e.classList.toggle("nx",j===x&&at<1440)}});
+ var w=-1;for(var j2=0;j2<6;j2++){{if(j2===1)continue;if(t[j2]<=n.m)w=j2}}if(w===0&&n.m>=t[1])w=-1;
+ if(at>=1440&&D[i+1]){{var tf=hm(D[i+1][3][0]);li[0].querySelector("b").textContent=tf[0];li[0].querySelector("small").textContent=tf[1]}}
+ [].forEach.call(li,function(e,j){{e.classList.toggle("nx",j===x);e.classList.toggle("nw",j===w);e.classList.toggle("past",j!==w&&j!==x&&n.m>=t[j])}});
+ if(window.__sky)window.__sky(t,n.m,x,w);
  if(x<0){{cd.textContent="";return}}var s=Math.max(0,Math.round((at-n.m)*60)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=h+":"+(m<10?"0":"")+m+":"+(s%60<10?"0":"")+s%60;
  cd.innerHTML=S.nowin.replace("{{p}}",N[x]).replace("{{t}}","<b>"+c+"</b>")}}
 run();setInterval(run,1000)}})();

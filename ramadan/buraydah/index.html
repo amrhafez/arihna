@@ -22,7 +22,7 @@
 @font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(../../fonts/Outfit-500.woff2) format('woff2')}
 @font-face{font-family:'Noto Sans Arabic';font-weight:400;font-display:swap;src:url(../../fonts/NotoSansArabic-400.woff2) format('woff2')}
 @font-face{font-family:'Noto Sans Arabic';font-weight:500;font-display:swap;src:url(../../fonts/NotoSansArabic-500.woff2) format('woff2')}
-:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#7BE3BE;--sun:#F6C35B;color-scheme:dark}
+:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#8ACFBF;--sun:#F6C35B;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--fg);font-family:'Outfit','Noto Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 ::selection{background:rgba(246,195,91,.35);color:#fff}
@@ -41,9 +41,9 @@ h1{margin:0;font-size:clamp(28px,6vw,40px);font-weight:500;letter-spacing:-.01em
 .times li{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);text-align:center}
 .times .n{display:block;font-size:13.5px;color:var(--fg2)}.times b{display:block;font-size:26px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}.times small{font-size:12px;color:var(--muted)}
 .times li.minor b{color:var(--fg2)}
-.times li.nx{background:rgba(123,227,190,.12);box-shadow:inset 0 0 0 1px rgba(123,227,190,.42)}.times li.nx .n{color:var(--accent)}
+.times li.nx{background:rgba(138,207,191,.12);box-shadow:inset 0 0 0 1px rgba(138,207,191,.42)}.times li.nx .n{color:var(--accent)}
 .hero.old .times,.hero.old .date{opacity:.35}
-.src{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(123,227,190,.1)}.src svg{width:14px;height:14px;flex:none}.src.calc{color:var(--fg2);background:rgba(255,255,255,.07)}.src.calc svg{display:none}
+.src{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(138,207,191,.1)}.src svg{width:14px;height:14px;flex:none}.src.calc{color:var(--fg2);background:rgba(255,255,255,.07)}.src.calc svg{display:none}
 section{margin-top:34px}h2{font-size:20px;font-weight:500;margin:0 0 12px}
 .tw{overflow-x:auto;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);background:var(--ink2)}
 table{border-collapse:collapse;width:100%;min-width:500px;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -70,6 +70,33 @@ details p{margin:0 0 15px;color:var(--fg2);font-size:15px;max-width:65ch}
 .rl b{display:block;font-size:18px;font-weight:500}.rl span{font-size:14px;color:var(--fg2)}.rl svg{width:22px;height:22px;flex:none;color:var(--sun)}[dir=rtl] .rl svg{transform:scaleX(-1)}
 footer{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer a{text-decoration:none}
 
+.sky{position:relative;margin:18px -6px 0;height:150px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#132447,#1B2F57 60%,#2a3d63);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky .g{transition:opacity 1.2s ease}
+@media (min-width:620px){.sky{height:190px;margin:22px 0 0}}
+.dial{flex:none;width:86px;height:86px}
+.card.q{display:flex;gap:16px;align-items:center}.card.q>div{min-width:0}
+.scene{position:relative;margin:-28px -22px 20px;aspect-ratio:400/230;max-height:300px;width:calc(100% + 44px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+
+.hero.ram{background:linear-gradient(180deg,#0B1630 0%,#132447 60%,#1B2F57 100%);box-shadow:inset 0 0 0 1px rgba(246,195,91,.18)}
+.hero.ph{padding:0;background:#0F1A2C}
+.hero.ph .art{position:relative;height:210px;background-size:cover;background-position:center 45%}
+.hero.ph .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,44,0) 35%,rgba(15,26,44,.6) 72%,#0F1A2C 100%)}
+.hero.ph .tx{position:relative;padding:0 22px 22px;margin-top:-58px}
+.hero.ph .tx img.fl{width:30px;height:21px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25);margin-bottom:10px;display:block}
+@media (min-width:620px){.hero.ph .art{height:280px}}@media (min-width:1024px){.hero.ph .art{background-position:center 30%}}
+.times li{transition:background-color .3s ease,box-shadow .3s ease,opacity .3s ease}
+.times li.past b{opacity:.55}.times li.past .n,.times li.past small{opacity:.78}
+.times li.nw{background:rgba(246,195,91,.12);box-shadow:inset 0 0 0 1px rgba(246,195,91,.45)}.times li.nw .n{color:var(--sun)}
+.ccards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:620px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccards a{display:block;padding:14px 14px 12px;border-radius:18px;text-decoration:none;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.ccards a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.ccards a:active{transform:scale(.98)}
+.ccards b{display:block;font-weight:500;font-size:15.5px}.ccards span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.ccards em{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.sky .g,.times li,.ccards a{transition:none}}
+
 .lead{margin:12px 0 0;color:var(--fg2);font-size:15.5px;max-width:60ch}
 .exp{margin:14px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);font-size:14.5px;color:var(--fg2);max-width:62ch}
 .exp b{color:var(--fg);font-weight:500}
@@ -91,7 +118,15 @@ table.rt,table.ht{min-width:0}
 <div class="w">
 <header><div class="top"><a class="brand" href="../../"><img src="../../icons/icon-192.png" alt="" width="32" height="32"><span>Arihna</span></a><a class="lang" href="https://getarihna.com/ar/ramadan/buraydah/" hreflang="ar">العربية</a></div></header>
 <main>
-<div class="hero">
+<div class="hero ram">
+<div class="scene"><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1630"/><stop offset=".5" stop-color="#1B2C55"/><stop offset=".82" stop-color="#4d4766"/><stop offset="1" stop-color="#8a5a5c"/></linearGradient>
+<radialGradient id="gl" cx=".92" cy="1" r=".85"><stop offset="0" stop-color="#F6B25B" stop-opacity=".8"/><stop offset=".35" stop-color="#E38F6B" stop-opacity=".3"/><stop offset="1" stop-color="#E38F6B" stop-opacity="0"/></radialGradient>
+<radialGradient id="mg"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".35"/><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/></radialGradient>
+<mask id="cm8"><rect x="-50" y="-50" width="100" height="100" fill="#fff"/><circle cx="-6" cy="0" r="12.5" fill="#000"/></mask></defs>
+<rect width="400" height="230" fill="url(#dk)"/><rect width="400" height="230" fill="url(#gl)"/><circle cx="88.0" cy="10.0" r="1.3" fill="#fff" opacity="0.22"/><circle cx="155.3" cy="47.9" r="0.8" fill="#fff" opacity="0.32"/><circle cx="222.6" cy="85.8" r="0.8" fill="#fff" opacity="0.42"/><circle cx="39.9" cy="13.7" r="0.8" fill="#fff" opacity="0.52"/><circle cx="107.2" cy="51.6" r="0.8" fill="#fff" opacity="0.22"/><circle cx="174.5" cy="89.5" r="1.3" fill="#fff" opacity="0.32"/><circle cx="241.8" cy="17.4" r="0.8" fill="#fff" opacity="0.42"/><circle cx="59.1" cy="55.3" r="0.8" fill="#fff" opacity="0.52"/><circle cx="126.4" cy="93.2" r="0.8" fill="#fff" opacity="0.22"/><circle cx="193.7" cy="21.1" r="0.8" fill="#fff" opacity="0.32"/><circle cx="11.0" cy="59.0" r="1.3" fill="#fff" opacity="0.42"/><circle cx="78.3" cy="96.9" r="0.8" fill="#fff" opacity="0.52"/><circle cx="145.6" cy="24.8" r="0.8" fill="#fff" opacity="0.22"/><circle cx="212.9" cy="62.7" r="0.8" fill="#fff" opacity="0.32"/><circle cx="30.2" cy="100.6" r="0.8" fill="#fff" opacity="0.42"/><circle cx="97.5" cy="28.5" r="1.3" fill="#fff" opacity="0.52"/><circle cx="164.8" cy="66.4" r="0.8" fill="#fff" opacity="0.22"/><circle cx="232.1" cy="104.3" r="0.8" fill="#fff" opacity="0.32"/>
+<g transform="translate(300 138) rotate(40)"><circle r="30" fill="url(#mg)"/><circle r="12" fill="#FFE9B0" mask="url(#cm8)"/></g>
+<path d="M0 196 Q100 182 200 194 T400 188 V230 H0Z" fill="#0f1c25"/><path d="M0 212 Q140 202 260 213 T400 206 V230 H0Z" fill="#0a141b"/></svg></div>
 <p class="crumb"><a href="../">Ramadan 2027</a> · <a href="../../prayer-times/saudi-arabia/">Saudi Arabia</a></p>
 <h1>Ramadan 2027 timetable for Buraydah</h1>
 <p class="lead">Suhoor ends at Fajr and iftar is at Maghrib, for every day of Ramadan 1448.</p>

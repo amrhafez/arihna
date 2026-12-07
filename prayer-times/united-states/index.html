@@ -22,7 +22,7 @@
 @font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(../../fonts/Outfit-500.woff2) format('woff2')}
 @font-face{font-family:'Noto Sans Arabic';font-weight:400;font-display:swap;src:url(../../fonts/NotoSansArabic-400.woff2) format('woff2')}
 @font-face{font-family:'Noto Sans Arabic';font-weight:500;font-display:swap;src:url(../../fonts/NotoSansArabic-500.woff2) format('woff2')}
-:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#7BE3BE;--sun:#F6C35B;color-scheme:dark}
+:root{--ink:#0A1117;--ink2:#0F1920;--fg:#F1F5F4;--fg2:#C9D4D3;--muted:#8E9DA0;--line:rgba(255,255,255,.09);--accent:#8ACFBF;--sun:#F6C35B;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--fg);font-family:'Outfit','Noto Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 ::selection{background:rgba(246,195,91,.35);color:#fff}
@@ -41,9 +41,9 @@ h1{margin:0;font-size:clamp(28px,6vw,40px);font-weight:500;letter-spacing:-.01em
 .times li{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);text-align:center}
 .times .n{display:block;font-size:13.5px;color:var(--fg2)}.times b{display:block;font-size:26px;font-weight:300;line-height:1.2;font-variant-numeric:tabular-nums}.times small{font-size:12px;color:var(--muted)}
 .times li.minor b{color:var(--fg2)}
-.times li.nx{background:rgba(123,227,190,.12);box-shadow:inset 0 0 0 1px rgba(123,227,190,.42)}.times li.nx .n{color:var(--accent)}
+.times li.nx{background:rgba(138,207,191,.12);box-shadow:inset 0 0 0 1px rgba(138,207,191,.42)}.times li.nx .n{color:var(--accent)}
 .hero.old .times,.hero.old .date{opacity:.35}
-.src{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(123,227,190,.1)}.src svg{width:14px;height:14px;flex:none}.src.calc{color:var(--fg2);background:rgba(255,255,255,.07)}.src.calc svg{display:none}
+.src{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);background:rgba(138,207,191,.1)}.src svg{width:14px;height:14px;flex:none}.src.calc{color:var(--fg2);background:rgba(255,255,255,.07)}.src.calc svg{display:none}
 section{margin-top:34px}h2{font-size:20px;font-weight:500;margin:0 0 12px}
 .tw{overflow-x:auto;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);background:var(--ink2)}
 table{border-collapse:collapse;width:100%;min-width:500px;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -70,6 +70,33 @@ details p{margin:0 0 15px;color:var(--fg2);font-size:15px;max-width:65ch}
 .rl b{display:block;font-size:18px;font-weight:500}.rl span{font-size:14px;color:var(--fg2)}.rl svg{width:22px;height:22px;flex:none;color:var(--sun)}[dir=rtl] .rl svg{transform:scaleX(-1)}
 footer{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer a{text-decoration:none}
 
+.sky{position:relative;margin:18px -6px 0;height:150px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#132447,#1B2F57 60%,#2a3d63);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky .g{transition:opacity 1.2s ease}
+@media (min-width:620px){.sky{height:190px;margin:22px 0 0}}
+.dial{flex:none;width:86px;height:86px}
+.card.q{display:flex;gap:16px;align-items:center}.card.q>div{min-width:0}
+.scene{position:relative;margin:-28px -22px 20px;aspect-ratio:400/230;max-height:300px;width:calc(100% + 44px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+
+.hero.ram{background:linear-gradient(180deg,#0B1630 0%,#132447 60%,#1B2F57 100%);box-shadow:inset 0 0 0 1px rgba(246,195,91,.18)}
+.hero.ph{padding:0;background:#0F1A2C}
+.hero.ph .art{position:relative;height:210px;background-size:cover;background-position:center 45%}
+.hero.ph .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,44,0) 35%,rgba(15,26,44,.6) 72%,#0F1A2C 100%)}
+.hero.ph .tx{position:relative;padding:0 22px 22px;margin-top:-58px}
+.hero.ph .tx img.fl{width:30px;height:21px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25);margin-bottom:10px;display:block}
+@media (min-width:620px){.hero.ph .art{height:280px}}@media (min-width:1024px){.hero.ph .art{background-position:center 30%}}
+.times li{transition:background-color .3s ease,box-shadow .3s ease,opacity .3s ease}
+.times li.past b{opacity:.55}.times li.past .n,.times li.past small{opacity:.78}
+.times li.nw{background:rgba(246,195,91,.12);box-shadow:inset 0 0 0 1px rgba(246,195,91,.45)}.times li.nw .n{color:var(--sun)}
+.ccards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:620px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccards a{display:block;padding:14px 14px 12px;border-radius:18px;text-decoration:none;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.ccards a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.ccards a:active{transform:scale(.98)}
+.ccards b{display:block;font-weight:500;font-size:15.5px}.ccards span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.ccards em{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.sky .g,.times li,.ccards a{transition:none}}
+
 .lead{margin:12px 0 0;color:var(--fg2);font-size:15.5px;max-width:60ch}
 .exp{margin:14px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);font-size:14.5px;color:var(--fg2);max-width:62ch}
 .exp b{color:var(--fg);font-weight:500}
@@ -80,7 +107,7 @@ table.rt,table.ht{min-width:0}
 .rt tbody tr:first-child{background:none}.rt tbody tr:first-child th b{color:var(--fg)}
 .rt tbody tr.now{background:rgba(246,195,91,.12)}.rt tbody tr.now th b{color:var(--sun)}
 .rt thead th small{display:block;font-weight:400;font-size:11.5px}
-.times.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.times.rt3 .n{min-height:2.6em;display:flex;align-items:flex-end;justify-content:center}
+.times.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.times.rt3 .n{min-height:2.6em;display:flex;align-items:flex-end;justify-content:center;line-height:1.3}
 .note{margin:10px 2px 0;font-size:13.5px;color:var(--muted);max-width:65ch}
 .grp{margin-top:26px}.grp h2{display:flex;align-items:center;gap:10px}.grp h2 img{width:24px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .ht tbody tr:first-child{background:none}.ht a{text-decoration:none}.ht a:hover{text-decoration:underline}
@@ -91,11 +118,12 @@ table.rt,table.ht{min-width:0}
 <div class="w">
 <header><div class="top"><a class="brand" href="../../"><img src="../../icons/icon-192.png" alt="" width="32" height="32"><span>Arihna</span></a><a class="lang" href="https://getarihna.com/ar/prayer-times/united-states/" hreflang="ar">العربية</a></div></header>
 <main>
-<div class="hero">
+<div class="hero ph"><div class="art" style="background-image:url(../../img/v11/us.webp)"></div><div class="tx">
+<img class="fl" src="../../img/v11/flags/us.svg" alt="" width="30" height="21">
 <h1>Prayer times in the US</h1>
 <p class="lead">There is no single official timetable in the US. Arihna calculates with the ISNA method; your mosque may use another method or its own timetable. In the app, Match my mosque fits Arihna to your mosque's times.</p>
 <span class="src calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The ISNA method (calculated)</span></span>
-</div>
+</div></div>
 <section aria-labelledby="td"><h2 id="td">Today's times</h2><p class="note" id="hd" style="margin:0 2px 10px">Mon 7 Dec · 27 Jumada al-Akhirah 1448</p><div class="tw"><table class="ht"><thead><tr><th scope="col">City</th><th scope="col">Fajr</th><th scope="col">Dhuhr</th><th scope="col">Asr</th><th scope="col">Maghrib</th><th scope="col">Isha</th></tr></thead><tbody id="hb"><tr><th scope="row"><a href="../new-york/">New York City</a></th><td>5:45</td><td>11:49</td><td>2:10</td><td>4:28</td><td>5:50</td></tr><tr><th scope="row"><a href="../chicago/">Chicago</a></th><td>5:41</td><td>11:43</td><td>2:01</td><td>4:20</td><td>5:43</td></tr><tr><th scope="row"><a href="../houston/">Houston</a></th><td>5:53</td><td>12:14</td><td>3:03</td><td>5:22</td><td>6:32</td></tr><tr><th scope="row"><a href="../dallas/">Dallas</a></th><td>6:04</td><td>12:20</td><td>3:02</td><td>5:21</td><td>6:34</td></tr></tbody></table></div></section>
 <section aria-labelledby="rm"><h2 id="rm">Ramadan 2027 timetables</h2><nav class="cities"><a href="../../ramadan/new-york/">New York City</a><a href="../../ramadan/chicago/">Chicago</a><a href="../../ramadan/houston/">Houston</a><a href="../../ramadan/dallas/">Dallas</a></nav></section>
 <section class="app"><div><h2>The sky, the countdown and alerts, in the app</h2><p>Arihna draws the times on the sun's real path, with a Qibla compass, the moon and the Hijri calendar. Free, and it will stay free. No ads. No data collected.</p></div><a href="https://apps.apple.com/app/apple-store/id6828256774?pt=95948779&amp;mt=8&amp;ct=website-city-hub-united-states-en"><img src="../../img/badge-app-store.svg" alt="Download on the App Store" width="150" height="50"></a></section>

@@ -10,6 +10,7 @@ No Imsak column: Arihna shows Fajr as the end of suhoor and adds no separate Ims
 """
 import html, json, os, re, datetime
 import city_page as C
+import site_art
 
 AR_DIG = None
 FLAG = {"ae": "ae", "sa": "sa", "eg": "eg", "gb": "gb", "us": "us", "ca": "ca"}
@@ -202,8 +203,9 @@ function run(){{var n=now(),i=-1;for(var k=0;k<R.length;k++)if(R[k][0]===n.d)i=k
  else if(R[i+1])cd.innerHTML=S.suh.replace("{{t}}","<b>"+cl(Math.round((R[i+1][1]+1440-n.m)*60))+"</b>");else cd.textContent=""}}
 run();setInterval(run,1000)}})();
 </script>'''
-    body = f'''<div class="hero">
-<p class="crumb"><a href="../">{'إمساكية رمضان 2027' if rtl else 'Ramadan 2027'}</a> · <a href="{pre}{'ar/' if rtl else ''}prayer-times/{M['hub']}/">{M['ar_h'] if rtl else M['en_h']}</a></p>
+    body = f'''<div class="hero ram">
+<div class="scene">{site_art.dusk(len(slug))}</div>
+<p class="crumb"><a href="../">{'إمساكية رمضان 2027' if rtl else 'Ramadan 2027'}</a>{'، ' if rtl else ' · '}<a href="{pre}{'ar/' if rtl else ''}prayer-times/{M['hub']}/">{M['ar_h'] if rtl else M['en_h']}</a></p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
 <p class="cd" id="cd" aria-live="polite"></p>
@@ -258,15 +260,16 @@ def hub_page(cc, lang):
 (function(){{var X={J(DATA)};var f=new Intl.DateTimeFormat("en-CA",{{timeZone:"{C.CTRY[cc]["zone"]}",year:"numeric",month:"2-digit",day:"2-digit"}});
 var d=f.format(new Date()),i=X.d.indexOf(d);if(i<1)return;var suf={J(["AM", "PM"] if lang == "en" else ["ص", "م"])};
 function hm(m){{var h=Math.floor(m/60),mi=m%60;return (h%12||12)+":"+(mi<10?"0":"")+mi}}
-document.getElementById("hd").textContent=X.g[i]+" · "+X.h[i];
+document.getElementById("hd").textContent=X.g[i]+{J('، ' if rtl else ' · ')}+X.h[i];
 [].forEach.call(document.querySelectorAll("#hb tr"),function(r,c){{[].forEach.call(r.querySelectorAll("td"),function(td,k){{td.textContent=hm(X.t[c][i][k])}})}})}})();
 </script>'''
-    body = f'''<div class="hero">
+    body = f'''<div class="hero ph"><div class="art" style="background-image:url({pre}img/v11/{cc}.webp)"></div><div class="tx">
+<img class="fl" src="{pre}img/v11/flags/{FLAG[cc]}.svg" alt="" width="30" height="21">
 <h1>{h1}</h1>
 <p class="lead">{K["a1"]}</p>
 <span class="src{'' if K['src'] else ' calc'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{K["auth"][0].upper() + K["auth"][1:] if not rtl else K["auth"]}</span></span>
-</div>
-<section aria-labelledby="td"><h2 id="td">{today}</h2><p class="note" id="hd" style="margin:0 2px 10px">{C.gshort(days[0], lang)} · {html.escape(D["hijri"][lang][0])}</p><div class="tw"><table class="ht"><thead><tr>{th}</tr></thead><tbody id="hb">{rows}</tbody></table></div></section>
+</div></div>
+<section aria-labelledby="td"><h2 id="td">{today}</h2><p class="note" id="hd" style="margin:0 2px 10px">{C.gshort(days[0], lang)}{'، ' if rtl else ' · '}{html.escape(D["hijri"][lang][0])}</p><div class="tw"><table class="ht"><thead><tr>{th}</tr></thead><tbody id="hb">{rows}</tbody></table></div></section>
 <section aria-labelledby="rm"><h2 id="rm">{ram_h}</h2><nav class="cities">{ramlinks}</nav></section>
 {app_box(lang, pre, "hub-" + hub, False)}
 <section aria-labelledby="oc"><h2 id="oc">{oth}</h2><nav class="cities">{others}</nav></section>
@@ -291,7 +294,7 @@ def ramadan_index(lang):
         links = "".join(f'<a href="{s}/">{D["names"][s] if rtl else D["cities"][s]["loc"]["name"]}</a>' for s in C.CTRY[cc]["order"])
         grp += f'<section class="grp"><h2><img src="{pre}img/v11/flags/{FLAG[cc]}.svg" alt="" width="24" height="17">{M["ar_h"] if rtl else M["en_h"]}</h2><nav class="cities">{links}</nav></section>'
     ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": self_href, "url": self_href, "name": title, "description": desc, "inLanguage": lang}
-    body = f'<div class="hero"><h1>{h1}</h1><p class="lead">{lead}</p></div>{grp}{app_box(lang, pre, "ramadan-index")}'
+    body = f'<div class="hero ram"><div class="scene">{site_art.dusk(3)}</div><h1>{h1}</h1><p class="lead">{lead}</p></div>{grp}{app_box(lang, pre, "ramadan-index")}'
     return head(lang, title, desc, self_href, "https://getarihna.com/ramadan/", "https://getarihna.com/ar/ramadan/", pre, ld) + body + foot(lang, pre)
 
 
