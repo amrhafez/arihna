@@ -32,7 +32,7 @@ table.rt,table.ht{min-width:0}
 .rt tbody tr:first-child{background:none}.rt tbody tr:first-child th b{color:var(--fg)}
 .rt tbody tr.now{background:rgba(246,195,91,.12)}.rt tbody tr.now th b{color:var(--sun)}
 .rt thead th small{display:block;font-weight:400;font-size:11.5px}
-.times.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.times.rt3 .n{min-height:2.6em;display:flex;align-items:flex-end;justify-content:center}
+.times.rt3{grid-template-columns:repeat(3,minmax(0,1fr))}.times.rt3 .n{min-height:2.6em;display:flex;align-items:flex-end;justify-content:center;line-height:1.3}
 .note{margin:10px 2px 0;font-size:13.5px;color:var(--muted);max-width:65ch}
 .grp{margin-top:26px}.grp h2{display:flex;align-items:center;gap:10px}.grp h2 img{width:24px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .ht tbody tr:first-child{background:none}.ht a{text-decoration:none}.ht a:hover{text-decoration:underline}
@@ -137,7 +137,7 @@ def ramadan_page(cc, slug, lang):
         h1 = f"إمساكية رمضان 2027 في {city}"
         lead = f"نهاية السحور عند الفجر، والإفطار عند المغرب، لكل يوم من رمضان 1448."
         exp = f"يُتوقع أن يبدأ رمضان يوم <b>{g0}</b> {M['ar_r']}. يُعتمد أول الشهر عند إعلانه؛ وإن بدأ بعد يوم تتأخر التواريخ يومًا وتتغير المواقيت بنحو دقيقة. عيد الفطر متوقع يوم <b>{geid}</b>."
-        tiles = [("ينتهي السحور · الفجر", T[i0][0]), ("الإفطار · المغرب", T[i0][4])]
+        tiles = [("ينتهي السحور<br>الفجر", T[i0][0]), ("الإفطار<br>المغرب", T[i0][4])]
         first = "اليوم الأول"; fl = "ساعات الصيام"; shortest = "أقصر صيام"; longest = "أطول صيام"
         hd = ["اليوم", ("ينتهي السحور", "الفجر"), ("الإفطار", "المغرب"), ("العشاء", ""), ("ساعات الصيام", "")]
         src = K["src"].format(c=city) if official else K["calc"]
@@ -154,7 +154,7 @@ def ramadan_page(cc, slug, lang):
         h1 = f"Ramadan 2027 timetable for {city}"
         lead = "Suhoor ends at Fajr and iftar is at Maghrib, for every day of Ramadan 1448."
         exp = f"Ramadan is expected to begin {place} on <b>{g0}</b>, {rest}. The first day is confirmed when the month is announced; if it begins a day later, every date moves by one day and the times by about a minute. Eid al-Fitr is expected on <b>{geid}</b>."
-        tiles = [("Suhoor ends · Fajr", T[i0][0]), ("Iftar · Maghrib", T[i0][4])]
+        tiles = [("Suhoor ends<br>Fajr", T[i0][0]), ("Iftar<br>Maghrib", T[i0][4])]
         first = "First day"; fl = "Hours of fasting"; shortest = "Shortest fast"; longest = "Longest fast"
         hd = ["Day", ("Suhoor ends", "Fajr"), ("Iftar", "Maghrib"), ("Isha", ""), ("Hours of fasting", "")]
         src = K["src"].format(c=city) if official else K["calc"]
