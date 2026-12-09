@@ -70,6 +70,45 @@
      "ar": "يبدأ شهر رجب يوم الخميس 10 ديسمبر، بحسب تقويم المجلس الفقهي لأمريكا الشمالية."
     }
    }
+  },
+  {
+   "id": "eg-rajab-2026-ann",
+   "country": "eg",
+   "ev": "20261210",
+   "state": "announced",
+   "from": "2026-12-09T17:56:00+02:00",
+   "moment": true,
+   "lab": {
+    "en": "Announced · Egypt",
+    "ar": "أُعلن · مصر"
+   },
+   "name": {
+    "en": "Rajab begins",
+    "ar": "بداية شهر رجب"
+   },
+   "dl": {
+    "en": "Thursday 10 December 2026",
+    "ar": "الخميس 10 ديسمبر 2026"
+   },
+   "short": {
+    "en": "Announced",
+    "ar": "أُعلن"
+   },
+   "by": {
+    "en": "Dar al-Ifta of Egypt",
+    "ar": "دار الإفتاء المصرية"
+   },
+   "notify": {
+    "at": "2026-12-09T20:52:00+04:00",
+    "title": {
+     "en": "Rajab begins",
+     "ar": "بداية شهر رجب"
+    },
+    "body": {
+     "en": "Rajab begins on Thursday 10 December, as announced by Dar al-Ifta of Egypt.",
+     "ar": "يبدأ شهر رجب يوم الخميس 10 ديسمبر، كما أعلنت دار الإفتاء المصرية."
+    }
+   }
   }
  ]
 }
