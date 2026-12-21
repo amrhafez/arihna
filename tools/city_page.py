@@ -32,13 +32,13 @@ CTRY = {
            a1="في مصر يتبع أرحنا جدول الهيئة المصرية العامة للمساحة لمدينتك، وطريقتها في الأيام التي لم يصدر جدولها بعد. قد يقرّب المسجد الوقت أو يعدّله بدقيقة.")),
  "gb": dict(zone="Europe/London", order=["london", "birmingham", "manchester", "bradford"],
    en=dict(name="the UK", src="", calc="Calculated · Moonsighting Committee method · Standard Asr", auth="the Moonsighting Committee method (calculated)", a1="There is no single official timetable in the UK. Arihna calculates with the Moonsighting Committee method; your mosque may use another method or its own timetable. In the app, Match my mosque fits Arihna to your mosque's times."),
-   ar=dict(name="بريطانيا", src="", calc="محسوبة · طريقة لجنة رؤية الهلال · العصر على مذهب الجمهور", auth="طريقة لجنة رؤية الهلال (محسوبة)", a1='لا يوجد في بريطانيا جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة لجنة رؤية الهلال، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
+   ar=dict(name="بريطانيا", src="", calc="محسوبة، طريقة لجنة رؤية الهلال، العصر على مذهب الجمهور", auth="طريقة لجنة رؤية الهلال (محسوبة)", a1='لا يوجد في بريطانيا جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة لجنة رؤية الهلال، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
  "us": dict(zone="America/New_York", order=["new-york", "chicago", "houston", "dallas"],
    en=dict(name="the US", src="", calc="Calculated · ISNA method · Standard Asr", auth="the ISNA method (calculated)", a1="There is no single official timetable in the US. Arihna calculates with the ISNA method; your mosque may use another method or its own timetable. In the app, Match my mosque fits Arihna to your mosque's times."),
-   ar=dict(name="الولايات المتحدة", src="", calc="محسوبة · طريقة الجمعية الإسلامية لأمريكا الشمالية · العصر على مذهب الجمهور", auth="طريقة الجمعية الإسلامية لأمريكا الشمالية (محسوبة)", a1='لا يوجد في الولايات المتحدة جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
+   ar=dict(name="الولايات المتحدة", src="", calc="محسوبة، طريقة الجمعية الإسلامية لأمريكا الشمالية، العصر على مذهب الجمهور", auth="طريقة الجمعية الإسلامية لأمريكا الشمالية (محسوبة)", a1='لا يوجد في الولايات المتحدة جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
  "ca": dict(zone="America/Toronto", order=["toronto", "mississauga", "montreal", "calgary"],
    en=dict(name="Canada", src="", calc="Calculated · ISNA method · Standard Asr", auth="the ISNA method (calculated)", a1="There is no single official timetable in Canada. Arihna calculates with the ISNA method; your mosque may use another method or its own timetable. In the app, Match my mosque fits Arihna to your mosque's times."),
-   ar=dict(name="كندا", src="", calc="محسوبة · طريقة الجمعية الإسلامية لأمريكا الشمالية · العصر على مذهب الجمهور", auth="طريقة الجمعية الإسلامية لأمريكا الشمالية (محسوبة)", a1='لا يوجد في كندا جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
+   ar=dict(name="كندا", src="", calc="محسوبة، طريقة الجمعية الإسلامية لأمريكا الشمالية، العصر على مذهب الجمهور", auth="طريقة الجمعية الإسلامية لأمريكا الشمالية (محسوبة)", a1='لا يوجد في كندا جدول رسمي موحّد. يحسب أرحنا المواقيت بطريقة الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد يتبع مسجدك طريقة أخرى أو جدوله الخاص. في التطبيق، يضبط خيار «طابِق مسجدك» أرحنا على مواقيت مسجدك.')),
 }
 META = {
  "ae": dict(hub="uae", en_t="Official Awqaf", ar_t="جدول الأوقاف الرسمي", en_c="the UAE", ar_c="الإمارات", en_h="UAE", ar_h="الإمارات",
@@ -298,7 +298,7 @@ footer{{margin-top:44px;padding:22px 0 max(26px,env(safe-area-inset-bottom));bor
 {"" if mecca else f'<details><summary>{L["q2"]}</summary><p>{L["a2"]}</p></details>'}</section>
 <section aria-labelledby="oc"><h2 id="oc">{L["more"]}</h2><nav class="cities">{others}</nav></section>
 </main>
-<footer><span>{L["rights"]}</span><span><a href="{pre}privacy.html{'?lang=ar' if rtl else ''}">{L["privacy"]}</a> · <a href="{pre}support.html{'?lang=ar' if rtl else ''}">{L["support"]}</a> · {L["upd"]}</span></footer>
+<footer><span>{L["rights"]}</span><span><a href="{pre}privacy.html{'?lang=ar' if rtl else ''}">{L["privacy"]}</a>{SEP}<a href="{pre}support.html{'?lang=ar' if rtl else ''}">{L["support"]}</a>{SEP}{L["upd"]}</span></footer>
 </div>
 <script>{site_art.SKY_JS}</script>
 <script>
