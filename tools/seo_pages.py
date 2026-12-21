@@ -75,7 +75,7 @@ def foot(lang, pre, script=""):
     q = "?lang=ar" if rtl else ""
     rights = "© 2026 عمرو حافظ. جميع الحقوق محفوظة" if rtl else "© 2026 Amr Hafez. All rights reserved"
     return f'''</main>
-<footer><span>{rights}</span><span><a href="{pre}privacy.html{q}">{'الخصوصية' if rtl else 'Privacy'}</a> · <a href="{pre}support.html{q}">{'الدعم' if rtl else 'Support'}</a> · {'تُحدَّث شهريًا' if rtl else 'Updated monthly'}</span></footer>
+<footer><span>{rights}</span><span><a href="{pre}privacy.html{q}">{'الخصوصية' if rtl else 'Privacy'}</a>{'، ' if rtl else ' · '}<a href="{pre}support.html{q}">{'الدعم' if rtl else 'Support'}</a>{'، ' if rtl else ' · '}{'تُحدَّث شهريًا' if rtl else 'Updated monthly'}</span></footer>
 </div>
 {script}
 </body>
